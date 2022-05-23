@@ -41,8 +41,11 @@ The KrakenSDR can provide 4.5V DC via a bias tee on each of its SMA ports. This 
  
 ## Status Lights
 The KrakenSDR provides peep holes for several status LED indicators.
+
 **PWR LED:** The white PWR LED to the right of the two USB-C ports indicates that the KrakenSDR is receiving DC power from the POWER USB-C port.
+
 **NOISE LED:** When illuminated the white NOISE LED to the right of the PWR LED indicates that the noise source on the KrakenSDR is active. This LED may flash briefly every few minutes when running the software when calibration monitoring/auto recalibration is turned on.
+
 **CHANNEL LEDS:** There are five blue CHANNEL LEDS next to each of the SMA ports. When illuminated, these LEDs indicate that this channels tuner has been enumerated by the computing device. Please note that these LEDs do not provide status regarding the channel connection to the DSP software.
 
 # KrakenSDR Design
