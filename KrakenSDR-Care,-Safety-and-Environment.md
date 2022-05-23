@@ -31,3 +31,7 @@ Before getting started with your KrakenSDR, please review these safety instructi
 **Compliance with Law:** It is the sole responsibility of the KrakenSDR owner / user to comply with all laws that apply in their jurisdiction. Specifically, around any licence fees applicable to receivers, information that can be legally extracted from the RF environment, making RF environment observations public, or not using the KrakenSDR for any illegal purpose.  This may include information gained from the remote operation from the KrakenSDR.
 
 **Regions of conflict/war or use in sensitive locations:** You may be risking your life, or arrest, when using any sort of radio receiver in regions of conflict/war or in sensitive locations. Please consider your need to use the KrakenSDR very carefully in these areas.
+
+# Recycling
+
+The KrakenSDR is compliant with RoHs. However, as the KrakenSDR contains a PCB and electronic components, please do not dispose of it in the household trash. Should you need to dispose of a KrakenSDR, please take it to an e-waste recycling plant, or ship it back to KrakenRF Inc. Our details can be found at krakenrf.com.
