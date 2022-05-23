@@ -1,1 +1,0 @@
-Info about antenna array setups
