@@ -1,6 +1,6 @@
 This QuickStart guide aims to have you connected to the Android Direction Finding App as quickly as possible with the KrakenSDR running on a Raspberry Pi 4. However, please make sure you read the rest of the manual to understand how radio direction finding works.
 
-# Create SD Card
+## Create SD Card
 
 The first step is to burn the KrakenSDR Direction Finding (DF) image to an SD Card. 
 
