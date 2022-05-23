@@ -1,14 +1,24 @@
 The KrakenSDR Android app can be downloaded from the Google Play store. Just search for ‘KrakenSDR’.
 The app is free and can be installed on any modern Android device with Android 11.0 or newer, an internet connection, GPS, and compass sensor. We recommend that you have a phone or tablet mount for your vehicle positioned so that you can see the map without compromising on driving safety and legality.
+
 The Android app receives bearing data relative to the antenna from the KrakenSDR software using Wi-Fi. We use the built in GPS and compass sensors in the Android device to determine our true direction of movement, and then the app calculates the true bearing to the transmitter. The true bearing is then plotted on a map from the current GPS position.
-MAIN MAP PAGE BUTTONS
-RIGHT EDGE BUTTONS
-Save: Create a log file for recording bearing and GPS track data. If you logged data without first creating a log file, pressing save will create a log file with the temporary data saved in it.
-Load: Load up a previously saved log file.
-Close: Close any open log file or reset temporary data.
-Navigation: Start the turn-by-turn navigation feature. 
-Start Logging: Connect to the KrakenSDR and begin logging data.
-Centre Location: Centre the map to the current GPS location.
+
+## Main Map Page Buttons
+
+## Right Edge Buttons
+
+**Save:** Create a log file for recording bearing and GPS track data. If you logged data without first creating a log file, pressing save will create a log file with the temporary data saved in it.
+
+**Load: **Load up a previously saved log file.
+
+**Close:** Close any open log file or reset temporary data.
+
+**Navigation:** Start the turn-by-turn navigation feature. 
+
+**Start Logging:** Connect to the KrakenSDR and begin logging data.
+
+**Centre Location:** Centre the map to the current GPS location.
+
 TOP BAR BUTTONS
 Magnifier: Search for a location
 Download: Download maps for the currently zoomed region
