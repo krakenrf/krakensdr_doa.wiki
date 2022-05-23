@@ -55,11 +55,11 @@ The KrakenSDR provides peep holes for several status LED indicators.
 
 The KrakenSDR coherent design consists of:
 
-•	5x RTL-SDR tuners (with R820T and RTL2832U chips)
-•	1x single clock source for all RTL-SDRs
-•	1x noise source
-•	5x noise / antenna port switches
-•	1x USB hub
+* 5x RTL-SDR tuners (with R820T and RTL2832U chips)
+* 1x single clock source for all RTL-SDRs
+* 1x noise source
+* 5x noise / antenna port switches
+* 1x USB hub
 
 The KrakenSDR is not a naturally coherent system just by its SDR hardware alone. However, its design with a single clock source and software activatable noise source with switches, allows for phase coherence to be achieved in software through implementing correlation algorithms that synchronize samples and phase between the receivers. 
 
