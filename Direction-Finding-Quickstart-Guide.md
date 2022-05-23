@@ -2,7 +2,7 @@ This QuickStart guide aims to have you connected to the Android Direction Findin
 
 ## Create SD Card
 
-The first step is to burn the KrakenSDR Direction Finding (DF) image to an SD Card. 
+The first step is to burn the KrakenSDR Direction Finding (DF) image to an SD Card. You will need an 8GB or larger card, and we recommend using class 10 or faster.
 
 1. Using a PC, download the “Etcher” software from balena.io/etcher. 
 2. Download the latest KrakenSDR DF Image zip file from krakenrf.com.
