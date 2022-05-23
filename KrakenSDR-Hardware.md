@@ -13,6 +13,9 @@
 
 # KrakenSDR Hardware Descriptions
 
+![side](https://user-images.githubusercontent.com/78108016/169803278-2ec366e6-40e5-4ac8-a9a0-f91b6deebb16.png)
+![TOP](https://user-images.githubusercontent.com/78108016/169803288-50f3b191-4710-47cd-abc8-377bbac2945c.png)
+
 ## KrakenSDR Power Port
 The KrakenSDR requires DC power from a 5V 2.4A capable USB-C power supply. It is also compatible with ‘PD’ type USB-C power packs that you might find used with laptops.
 
