@@ -24,7 +24,7 @@ Before getting started with your KrakenSDR, please review these safety instructi
 
 **Enclosure temperature:** The KrakenSDR metal enclosure may become warm or hot to the touch during operation. The KrakenSDR should be kept out of direct sunlight and placed in a ventilated space.
 
-Cooling fan blades The KrakenSDR contains a cooling fan on the enclosure that operates at high RPM. A finger guard is fitted, however small fingers and debris could get into the fan blades. Please take care when handling an operating unit, and always ensure the fan area is clear of debris before powering on the device.
+**Cooling fan blades:** The KrakenSDR contains a cooling fan on the enclosure that operates at high RPM. A finger guard is fitted, however small fingers and debris could get into the fan blades. Please take care when handling an operating unit, and always ensure the fan area is clear of debris before powering on the device.
 
 **Driving risks:** A typical use-case for the KrakenSDR may be using it in a motor vehicle for radio direction finding. Please, always pay attention to the road when using the device in a vehicle and only have a passenger operate the KrakenSDR and perform all navigation tasks. Always ensure the antennas on the roof of your vehicle are attached securely and comply with all local road laws.
 
