@@ -9,7 +9,7 @@ The Android app receives bearing data relative to the antenna from the KrakenSDR
 
 **Save:** Create a log file for recording bearing and GPS track data. If you logged data without first creating a log file, pressing save will create a log file with the temporary data saved in it.
 
-**Load: **Load up a previously saved log file.
+**Load: ** Load up a previously saved log file.
 
 **Close:** Close any open log file or reset temporary data.
 
@@ -35,7 +35,7 @@ Pause Data Collection When Stationary: If the GPS mode of bearing is used, you m
 **Skip Every X Point:** Skip every X log point. Useful if your Android device is a bit slow and struggles to plot many points.
 Minimum Required Confidence: The confidence value is an estimation on how ‘good’ a single bearing result was. Trial and error with this value may help reduce the data size by discarding the poorest results. But it is generally not required.
 
-**Minimum Required Power: **Discard any values below a certain received power level.
+**Minimum Required Power:** Discard any values below a certain received power level.
 
 **Total Grid Size:** How far the direction-finding grid should extend in kilometers.
 
@@ -45,7 +45,7 @@ Minimum Required Confidence: The confidence value is an estimation on how ‘goo
 
 **Trace Length:** How long the displayed bearing traces should extend on the map.
 
-**Use Kalman Filter for Displayed Bearing: **Direction finding is a noisy process, and the bearing can jump around a lot which can be difficult for a human to track. Here you can enable Kalman Filtering which will filter the jumpiness out of the bearing line. It has no effect on the grid or intersection calculations.
+**Use Kalman Filter for Displayed Bearing:** Direction finding is a noisy process, and the bearing can jump around a lot which can be difficult for a human to track. Here you can enable Kalman Filtering which will filter the jumpiness out of the bearing line. It has no effect on the grid or intersection calculations.
 
 **Map Settings:** Choose between a street or satellite map.
 
@@ -53,6 +53,6 @@ Minimum Required Confidence: The confidence value is an estimation on how ‘goo
 
 **Zoom Mode:** Choose between free and auto zoom modes. Free mode allows the zoom to be manually sent. Auto camera automatically zooms to the active area between the vehicle location and estimated location.
 
-**Bearing Mode: **The mapping system can use the GPS or Compass sensor for determining the direction of movement. Generally, the GPS sensor is the most accurate, as long as the device is moving. If compass mode is used you will need to be careful with the direction that the physical Android device points toward. For fixed sites, the antenna array forward bearing, and coordinates can be manually set.
+**Bearing Mode:** The mapping system can use the GPS or Compass sensor for determining the direction of movement. Generally, the GPS sensor is the most accurate, as long as the device is moving. If compass mode is used you will need to be careful with the direction that the physical Android device points toward. For fixed sites, the antenna array forward bearing, and coordinates can be manually set.
 
 **Speedometer Units:** Choose between metric and imperial speed units, or disable the speedometer graphic.
