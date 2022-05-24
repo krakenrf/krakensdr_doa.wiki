@@ -19,26 +19,40 @@ The Android app receives bearing data relative to the antenna from the KrakenSDR
 
 **Centre Location:** Centre the map to the current GPS location.
 
-TOP BAR BUTTONS
-Magnifier: Search for a location
-Download: Download maps for the currently zoomed region
-SETTINGS PAGE
-Server Address: The IP address or hostname of the KrakenSDR server (the Pi 4, or computer running the KrakenSDR software)
+## Top Bar Buttons
+
+**Magnifier:** Search for a location
+
+**Download:** Download maps for the currently zoomed region
+
+## Settings Page
+
+**Server Address:** The IP address or hostname of the KrakenSDR server (the Pi 4, or computer running the KrakenSDR software)
 Pause Data Collection When Stationary: If the GPS mode of bearing is used, you may wish to pause data collection when stationary to avoid bad vehicle bearing results.
-Logging Period: How often the app polls the KrakenSDR server for data. Faster polling provides more data but you can end up with very large log files if the total logging time is long. There is no use polling faster than the update rate of the KrakenSDR server software. Usually, a logging period of a few seconds provides more than enough data to get good results.
-Skip Every X Point: Skip every X log point. Useful if your Android device is a bit slow and struggles to plot many points.
+
+**Logging Period:** How often the app polls the KrakenSDR server for data. Faster polling provides more data but you can end up with very large log files if the total logging time is long. There is no use polling faster than the update rate of the KrakenSDR server software. Usually, a logging period of a few seconds provides more than enough data to get good results.
+
+**Skip Every X Point:** Skip every X log point. Useful if your Android device is a bit slow and struggles to plot many points.
 Minimum Required Confidence: The confidence value is an estimation on how ‘good’ a single bearing result was. Trial and error with this value may help reduce the data size by discarding the poorest results. But it is generally not required.
-Minimum Required Power: Discard any values below a certain received power level.
-Total Grid Size: How far the direction-finding grid should extend in kilometres.
-Number of Grids per Axis: Defines the size of each grid cell. More grids per axis results in smaller grids, and greater resolution. At the expense of possible computation time.
-Grid Estimation Mode: Either choose to use the Full 360 degrees of data provided by the KrakenSDR with the grid system, use only a single bearing for the maximum bearing with the grid system, or use a single bearing with an intersection calculation algorithm. Generally, the full 360 method yields the best results as it provides the most data.
-Trace Length: How long the displayed bearing traces should extend on the map.
-Use Kalman Filter for Displayed Bearing: Direction finding is a noisy process, and the bearing can jump around a lot which can be difficult for a human to track. Here you can enable Kalman Filtering which will filter the jumpiness out of the bearing line. It has no effect on the grid or intersection calculations.
-Map Settings: Choose between a street or satellite map.
-Camera Mode: Choose between free and auto camera modes. Free mode allows the user to position the map camera manually. Auto camera will automatically follow the vehicle location.
-Zoom Mode: Choose between free and auto zoom modes. Free mode allows the zoom to be manually sent. Auto camera automatically zooms to the active area between the vehicle location and estimated location.
-Bearing Mode: The mapping system can use the GPS or Compass sensor for determining the direction of movement. Generally, the GPS sensor is the most accurate, as long as the device is moving. If compass mode is used you will need to be careful with the direction that the physical Android device points toward. For fixed sites, the antenna array forward bearing, and coordinates can be manually set.
-Speedometer Units: Choose between metric and imperial speed units, or disable the speedometer graphic.
-Antenna Array Type: Set in the app the type of antenna array that is used by the direction-finding system. (May be depreciated soon in favour of reading this information directly from the KrakenSDR system)
-Linear Array Plot Direction: If you are using a linear array, decide if you wish to plot bearings from the forward or backward direction, or both.
-Anti-Clockwise Antenna: The standard convention is to arrange the antennas clockwise when seen from a top-down perspective. If you arranged them anti-clockwise, select this to reverse the array direction in software.
+
+**Minimum Required Power: **Discard any values below a certain received power level.
+
+**Total Grid Size:** How far the direction-finding grid should extend in kilometers.
+
+**Number of Grids per Axis:** Defines the size of each grid cell. More grids per axis results in smaller grids, and greater resolution. At the expense of possible computation time.
+
+**Grid Estimation Mode:** Either choose to use the Full 360 degrees of data provided by the KrakenSDR with the grid system, use only a single bearing for the maximum bearing with the grid system, or use a single bearing with an intersection calculation algorithm. Generally, the full 360 method yields the best results as it provides the most data.
+
+**Trace Length:** How long the displayed bearing traces should extend on the map.
+
+**Use Kalman Filter for Displayed Bearing: **Direction finding is a noisy process, and the bearing can jump around a lot which can be difficult for a human to track. Here you can enable Kalman Filtering which will filter the jumpiness out of the bearing line. It has no effect on the grid or intersection calculations.
+
+**Map Settings:** Choose between a street or satellite map.
+
+**Camera Mode:** Choose between free and auto camera modes. Free mode allows the user to position the map camera manually. Auto camera will automatically follow the vehicle location.
+
+**Zoom Mode:** Choose between free and auto zoom modes. Free mode allows the zoom to be manually sent. Auto camera automatically zooms to the active area between the vehicle location and estimated location.
+
+**Bearing Mode: **The mapping system can use the GPS or Compass sensor for determining the direction of movement. Generally, the GPS sensor is the most accurate, as long as the device is moving. If compass mode is used you will need to be careful with the direction that the physical Android device points toward. For fixed sites, the antenna array forward bearing, and coordinates can be manually set.
+
+**Speedometer Units:** Choose between metric and imperial speed units, or disable the speedometer graphic.
