@@ -1,8 +1,22 @@
 The KrakenSDR Android app is free and can be downloaded from the Google Play store at https://play.google.com/store/apps/details?id=com.krakensdr.krakendoa. Or kust search for ‘KrakenSDR’ on the Play store.
 
-The app is free and can be installed on any modern Android device with Android 11.0 or newer, an internet connection, GPS, and compass sensor. We recommend that you have a phone or tablet mount for your vehicle positioned so that you can see the map without compromising on driving safety and legality.
+The app is can be installed on any modern Android device with Android 11.0 or newer, an internet connection, GPS, and compass sensor. We recommend that you have a phone or tablet mount for your vehicle positioned so that you can see the map without compromising on driving safety and legality.
 
-The Android app receives bearing data relative to the antenna from the KrakenSDR software using Wi-Fi. We use the built in GPS or compass sensors in the Android device to determine our heading of movement, and then the app calculates the true bearing to the transmitter. The true bearing is then plotted on a map from the current GPS position.
+The Android app receives bearing data relative to the antenna array from the KrakenSDR software using Wi-Fi. It uses the built in GPS to determine the location, and the GPS or compass sensors in the Android device to determine our heading of movement, and from the radio bearing relative to the antenna, and the direction of movement (heading), the app calculates the estimated bearing to the transmitter. The estimated bearing is then plotted on a map from the current GPS position. You should move in the direction of this bearing to make your way towards the transmitter.
+
+# General Theory of the App
+The app works by overlaying a grid over a map. When bearing data is received from the KrakenSDR server, each grid cell is activated by a certain amount, depending on 360 degrees of DOA data. Grid cells that are consistently activated more strongly will show up as hotter colors on the grid (red/orange), and cells activated less strongly will show up as cooler colors (green/blue). The grid cell with the highest activation value can be considered to be the most likely location of the transmitter and will be highlighted with a circle.
+
+If the user moves close to the edge of the grid, the grid will automatically recenter and recalculate activations from the logged data.
+
+# Navigation Feature
+The app is designed to make vehicular direction finding safer by allowing the user to keep their eyes on the road whilst collecting data and travelling towards the transmitter. This is achieved by having an optional turn-by-turn navigation feature, like what you'd find with Google Maps, or an in car GPS system. The user can simply follow the instructions provided by the turn-by-turn navigation voice, and will eventually end up at the transmitter.
+
+When the navigation feature is activated, it will initially navigate to a point 5km away on the averaged bearing line. This is because at the start of the direction finding process we do not have enough data to triangulate the transmitter position. Once we have collected sufficient data, and a grid cell has been activated a certain number of times, the navigation feature will switch to navigating to that grid cell. It will select the closest road to that location.
+
+While driving the navigation goto point will update every 30 seconds.
+
+# Explanation of Each Button and Setting
 
 ## Top Right Edge Buttons
 
@@ -73,3 +87,15 @@ These buttons are used to control the main features.
 **Bearing Mode:** The mapping system can use the GPS or Compass sensor for determining the direction of movement (heading). Generally, the GPS sensor provides the most accurate heading, as long as the device is moving. If compass mode is used you will need to be careful with the direction that the physical Android device points toward. For compasses you also need to make sure to calibrate the compass on your device first (find an app for this), and ensure the phone is kept away from metal or magnetic sources that can affect the compass. For fixed sites, the antenna array heading, and location coordinates can be manually set by setting the 'Manual' mode. In the 'Kraken' mode, the app will use the antenna array heading and location provided by the the Kraken server which could be from a USB GPS connected to the Pi 4, or manually set in the Web GUI.
 
 **Speedometer Units:** Choose between metric and imperial speed units, or disable the speedometer graphic.
+
+**Enable Audio Tone:** Enables an audio tone that beeps on every bearing data packet received. Useful for example if you are tracking an intermittent signal and want to know if it's still transmitting, or if you're receiving the signal above the squelch threshold. The pitch of the tone will also rise with increased received power, and decrease with lower received power.
+
+**Number of Intersections Required for Navigation Confidence:** When the Nav Mode is set to Auto, this value determines how many intersections or grid activations are required before the goto location changes from the bearing direction point 5km away, to the actual estimated location.
+
+**Bearing Average Size:** How many bearings to average when bearing averaging is used.
+
+**RDF Mapper Server Address:** If you want to upload to an RDF Mapper server, input the server address here. Don't forget to add the /save.php part!
+
+**RDF Mapper Station Name:** The name of the station ID you wish to upload to the RDF Mapper server.
+
+**Upload to RDF Mapper Server:** Only turn on if you are uploading data to an RDF Mapper Server.
