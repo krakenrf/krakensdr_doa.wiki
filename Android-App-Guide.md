@@ -5,7 +5,9 @@ The Android app receives bearing data relative to the antenna from the KrakenSDR
 
 ## Main Map Page Buttons
 
-## Right Edge Buttons
+## Top Right Edge Buttons
+
+These buttons are used to control the active log file.
 
 **Save:** Create a log file for recording bearing and GPS track data. If you logged data without first creating a log file, pressing save will create a log file with the temporary data saved in it.
 
@@ -13,9 +15,17 @@ The Android app receives bearing data relative to the antenna from the KrakenSDR
 
 **Close:** Close any open log file or reset temporary data.
 
-**Navigation:** Start the turn-by-turn navigation feature. 
+## Bottom Right Edge Buttons
 
-**Start Logging:** Connect to the KrakenSDR and begin logging data.
+These buttons are used to control the main features.
+
+<img src="https://user-images.githubusercontent.com/78108016/170030726-35ee2dba-1530-4797-a2b3-38b2b4735b15.png" width="300" />
+
+**Frequency/CH Selector:** If you have more than one channel set in the KrakenSDR web interface, you can select a specific channel by frequency here. The default setting of "Single VFO" is designed to be used with one channel output, and if used with multiple channels will use all channels as part of the plot which could create strange results.
+
+**Navigation:** Start the turn-by-turn navigation feature. Press again to stop.
+
+**Start/Stop Direction Finding:** Connect to the KrakenSDR and begin logging data. Sometimes an initial connection may take a few seconds.
 
 **Centre Location:** Centre the map to the current GPS location.
 
