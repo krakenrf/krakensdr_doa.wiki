@@ -32,4 +32,21 @@ If you plan on also exposing post 22 so that you can SSH into the device remotel
 
 ## Data Output For Third Party Software
 
-TODO: Info about output csv formats
+When set to the 'Kraken App' DOA Data Format the latest bearing data will be output to an HTML page at "http://PI4_IP_ADDR:8081/DOA_value.html" in the CSV format every update period.
+
+The output format CSV ordering is as follows:
+
+1. Epoch Time : (13 Digit LONG),
+2. Max DOA Angle in Degrees in Compass Convention : (3 Digit 000 - 359, 90deg East),
+3. Confidence Value : (0-99 integer, higher indicates a better quality reading),
+4. RSSI Power in dB : (0 dB is max power),
+5. Channel Center Frequency in Hz,
+6. Antenna Array Arrangement : ("UCA"/"ULA"/"Custom"),
+7. Latency in ms : (Time from signal arrival at antenna, to result. NOT including network latency.)
+8. Station ID : (Name of the KrakenSDR station inputted in the Station Information box in the Web GUI)
+9. Latitude
+10. Longitude
+11. Heading
+12. Heading Sensor Used ("GPS"/"Compass")
+13 - 16. Reserved for possible future use
+17 - 377. Full 360 degrees DOA output. First element specifies DOA power output at 0 degrees, second element power at 1 degrees etc. NOTE: Uses unit circle convention, so due EAST is classed as 0 degrees, NORTH 90 degrees and so on. Needs to be rotated into compass convention.
