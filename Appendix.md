@@ -48,7 +48,7 @@ The output format CSV ordering is as follows:
 10. Longitude,
 11. Heading,
 12. Heading Sensor Used ("GPS"/"Compass"),
-13 - 16. Reserved for possible future use,
-17 - 377. Full 360 degrees DOA output. First element specifies DOA power output at 0 degrees, second element power at 1 degrees etc. NOTE: Uses unit circle convention, so due EAST is classed as 0 degrees, NORTH 90 degrees and so on. Needs to be rotated into compass convention.
+13-16. Reserved for possible future use,
+17-377. Full 360 degrees DOA output. First element specifies DOA power output at 0 degrees, second element power at 1 degrees etc. NOTE: Uses unit circle convention, so due EAST is classed as 0 degrees, NORTH 90 degrees and so on. Needs to be rotated into compass convention.
 
 If multiple VFO channels are used, each channel will output it's own unique CSV data from 1-377 separated by a newline character "\n".
