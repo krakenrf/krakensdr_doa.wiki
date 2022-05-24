@@ -36,7 +36,7 @@ When set to the 'Kraken App' DOA Data Format the latest bearing data will be out
 
 The output format CSV ordering is as follows:
 
-1. Epoch Time : (13 Digit LONG),
+1. UNIX Epoch Time : (13 Digit LONG),
 2. Max DOA Angle in Degrees in Compass Convention : (3 Digit 000 - 359, 90deg East),
 3. Confidence Value : (0-99 integer, higher indicates a better quality reading),
 4. RSSI Power in dB : (0 dB is max power),
