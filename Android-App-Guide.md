@@ -9,7 +9,7 @@ The Android app receives bearing data relative to the antenna from the KrakenSDR
 
 **Save:** Create a log file for recording bearing and GPS track data. If you logged data without first creating a log file, pressing save will create a log file with the temporary data saved in it.
 
-**Load: ** Load up a previously saved log file.
+**Load:** Load up a previously saved log file.
 
 **Close:** Close any open log file or reset temporary data.
 
