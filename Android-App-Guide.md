@@ -1,19 +1,22 @@
-The KrakenSDR Android app can be downloaded from the Google Play store. Just search for ‘KrakenSDR’.
+The KrakenSDR Android app is free and can be downloaded from the Google Play store at https://play.google.com/store/apps/details?id=com.krakensdr.krakendoa. Or kust search for ‘KrakenSDR’ on the Play store.
+
 The app is free and can be installed on any modern Android device with Android 11.0 or newer, an internet connection, GPS, and compass sensor. We recommend that you have a phone or tablet mount for your vehicle positioned so that you can see the map without compromising on driving safety and legality.
 
-The Android app receives bearing data relative to the antenna from the KrakenSDR software using Wi-Fi. We use the built in GPS and compass sensors in the Android device to determine our true direction of movement, and then the app calculates the true bearing to the transmitter. The true bearing is then plotted on a map from the current GPS position.
-
-## Main Map Page Buttons
+The Android app receives bearing data relative to the antenna from the KrakenSDR software using Wi-Fi. We use the built in GPS or compass sensors in the Android device to determine our heading of movement, and then the app calculates the true bearing to the transmitter. The true bearing is then plotted on a map from the current GPS position.
 
 ## Top Right Edge Buttons
 
 These buttons are used to control the active log file.
+
+<img src="https://user-images.githubusercontent.com/78108016/170032817-2db99bae-3787-41f8-af12-2749614951f8.png" width="300" />
 
 **Save:** Create a log file for recording bearing and GPS track data. If you logged data without first creating a log file, pressing save will create a log file with the temporary data saved in it.
 
 **Load:** Load up a previously saved log file.
 
 **Close:** Close any open log file or reset temporary data.
+
+If a log file is active the filename will be shown in the bottom of the screen. If no log file is used it will display "WARNING: No Log File Set", and data will be recorded to temporary memory only.
 
 ## Bottom Right Edge Buttons
 
@@ -25,44 +28,48 @@ These buttons are used to control the main features.
 
 **Navigation:** Start the turn-by-turn navigation feature. Press again to stop.
 
-**Start/Stop Direction Finding:** Connect to the KrakenSDR and begin logging data. Sometimes an initial connection may take a few seconds.
+**Start/Stop Direction Finding:** Connect to the KrakenSDR and begin logging data. Sometimes an initial connection may take a few seconds. If "Pause Data Collection When Stationary" is activated in the settings, this icon will turn orange when paused. Otherwise green indicates data collection is active.
 
 **Centre Location:** Centre the map to the current GPS location.
 
 ## Top Bar Buttons
 
-**Magnifier:** Search for a location
+<img src="https://user-images.githubusercontent.com/78108016/170033520-8fad7490-b61a-42d2-a737-b3f025e3a1b9.png" width="300" />
 
-**Download:** Download maps for the currently zoomed region
+**Magnifier:** Search for a location on the map.
+
+**Download:** Download offline maps for the currently zoomed region. If you get an error "MapBox tile limit exceeded", then this means you are trying to download a region size larger than the allowed amount. First delete the maps already downloaded by going to the hamburger menu on the right (the three dots, or a gear icon on some devices), and selecting "Delete Offline Maps". Then zoom into the map a little more and try download maps again.
 
 ## Settings Page
 
 **Server Address:** The IP address or hostname of the KrakenSDR server (the Pi 4, or computer running the KrakenSDR software)
-Pause Data Collection When Stationary: If the GPS mode of bearing is used, you may wish to pause data collection when stationary to avoid bad vehicle bearing results.
 
-**Logging Period:** How often the app polls the KrakenSDR server for data. Faster polling provides more data but you can end up with very large log files if the total logging time is long. There is no use polling faster than the update rate of the KrakenSDR server software. Usually, a logging period of a few seconds provides more than enough data to get good results.
+**Pause Data Collection When Stationary:** If the GPS mode of bearing is used, you may wish to pause data collection when stationary to avoid bad vehicle bearing results.
 
-**Skip Every X Point:** Skip every X log point. Useful if your Android device is a bit slow and struggles to plot many points.
-Minimum Required Confidence: The confidence value is an estimation on how ‘good’ a single bearing result was. Trial and error with this value may help reduce the data size by discarding the poorest results. But it is generally not required.
+**Logging Period:** How often the app records received data to the local log file. The default of 1 second is usually more than enough data to get good results. If you are planning on monitoring many channels and logging for a long period of time, you may wish to increase this period to avoid the log file growing too large.
 
-**Minimum Required Power:** Discard any values below a certain received power level.
+**Skip Every X Point:** Skip every X log point during plotting and logging. Useful if you have a large log file and your Android device is a bit slow and struggles to plot many points.
 
-**Total Grid Size:** How far the direction-finding grid should extend in kilometers.
+**Minimum Required Confidence:** The confidence value is an estimation on how ‘good’ a single DOA result was. A good result is when the 360 Polar DOA plot has a single tight lobe. Trial and error with this value may help reduce the data size by discarding the poorest results. But it is generally not required unless you really need to reduce log file sizes.
 
-**Number of Grids per Axis:** Defines the size of each grid cell. More grids per axis results in smaller grids, and greater resolution. At the expense of possible computation time.
+**Minimum Required Power:** Discard any values below a certain received power level. Generally not needed unless you really need to reduce log file sizes.
 
-**Grid Estimation Mode:** Either choose to use the Full 360 degrees of data provided by the KrakenSDR with the grid system, use only a single bearing for the maximum bearing with the grid system, or use a single bearing with an intersection calculation algorithm. Generally, the full 360 method yields the best results as it provides the most data.
+**Total Grid Size:** How far the direction-finding grid should extend in kilometers. Larger grids will result in larger cell sizes, if the number of grids per axis setting is not increased. The default of 10km should be sufficient for most cases. The grid will center with the user location once the user comes within 25% of the edge of the grid.
 
-**Trace Length:** How long the displayed bearing traces should extend on the map.
+**Number of Grids per Axis:** Defines the size of each grid cell. More grids per axis results in smaller grids, and greater resolution. At the expense of a possible increase in computation time. If the grid size is 10km, and the number of grids per axis is 100, then then each cell size will be 100mx100m each.
 
-**Use Kalman Filter for Displayed Bearing:** Direction finding is a noisy process, and the bearing can jump around a lot which can be difficult for a human to track. Here you can enable Kalman Filtering which will filter the jumpiness out of the bearing line. It has no effect on the grid or intersection calculations.
+**Grid Estimation Mode:** Either choose to use the Full 360 degrees of data provided by the KrakenSDR with the grid system, use only a single bearing for the maximum bearing with the grid system, or use a single bearing with an intersection calculation algorithm. Generally, the full 360 method yields the best results as it provides the most data and naturally filters outliers. The full 360 method projects the 360 degrees of DOA data onto the grid, so every cell gets activated by some amount. Very old and slow devices may prefer to use the less computationally intensive Raytrace or Intersection algorithms.
 
-**Map Settings:** Choose between a street or satellite map.
+**Trace Length:** How long the displayed bearing traces should extend on the map. It may be especially useful to reduce this when looking at log files, to reduce the mess of lines.
+
+**Average Displayed Bearing:** Direction finding is a noisy process, and the bearing can jump around a lot which can be difficult for a human to track. Here you can enable bearing averaging which will filter the jumpiness out of the bearing line. It has no effect on the grid or intersection calculations, and averaged bearings are not recorded in the log file.
+
+**Map Settings:** Choose between a street or satellite map. If you are using offline maps, using the satellite map may result in much less tiles being available for download.
 
 **Camera Mode:** Choose between free and auto camera modes. Free mode allows the user to position the map camera manually. Auto camera will automatically follow the vehicle location.
 
 **Zoom Mode:** Choose between free and auto zoom modes. Free mode allows the zoom to be manually sent. Auto camera automatically zooms to the active area between the vehicle location and estimated location.
 
-**Bearing Mode:** The mapping system can use the GPS or Compass sensor for determining the direction of movement. Generally, the GPS sensor is the most accurate, as long as the device is moving. If compass mode is used you will need to be careful with the direction that the physical Android device points toward. For fixed sites, the antenna array forward bearing, and coordinates can be manually set.
+**Bearing Mode:** The mapping system can use the GPS or Compass sensor for determining the direction of movement (heading). Generally, the GPS sensor provides the most accurate heading, as long as the device is moving. If compass mode is used you will need to be careful with the direction that the physical Android device points toward. For compasses you also need to make sure to calibrate the compass on your device first (find an app for this), and ensure the phone is kept away from metal or magnetic sources that can affect the compass. For fixed sites, the antenna array heading, and location coordinates can be manually set by setting the 'Manual' mode. In the 'Kraken' mode, the app will use the antenna array heading and location provided by the the Kraken server which could be from a USB GPS connected to the Pi 4, or manually set in the Web GUI.
 
 **Speedometer Units:** Choose between metric and imperial speed units, or disable the speedometer graphic.
