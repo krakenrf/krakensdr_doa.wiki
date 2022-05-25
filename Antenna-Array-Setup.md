@@ -1,18 +1,16 @@
-TODO: Add images showing antenna clockwise distribution, plus info on spacer templates + excel sheet calculator, tidy equations
-
-For standard direction finding you will need five identical omni-directional antennas. You can compromise and use fewer antennas, but for best performance we recommend using all five antennas. These are typically magnet mount whip antennas, or dipoles.
+For standard direction finding you will need five identical omni-directional antennas. You can compromise and use fewer antennas, but for best performance we recommend using all five antennas. These are typically magnet mount whip antennas, or dipoles. We recommend always using a Uniform Circular Array (UCA) antenna arrangement as it can determine bearings from all directions. Linear arrays are restrictive in that they do not know the difference between a signal coming from in front, or behind the array,
 
 Note, when mounting antennas, the convention is to mount them in a clockwise direction when seen from a top-down perspective. So, antenna zero is the first antenna pointing towards zero degrees, antenna one is to the coordinate to the right of antenna one, and so on.
 
-The explanations below provide more detail to the math behind the antenna spacing. However, in practice, you only need to decide what type of array you want to use, and then use an Excel sheet calculator to calculate the spacing and placement coordinates required. 
+![circular_array](https://user-images.githubusercontent.com/78108016/170180118-7be4ca09-2436-480c-b5d4-c599492271f3.png)
 
-Please see krakenrf.com for the link to the Excel sheet.
+The explanations below provide more detail to the math behind the antenna spacing. However, in practice, you only need to decide what type of array you want to use, and then use an [Excel sheet calculator](https://docs.google.com/spreadsheets/d/1w_LoJka7n38-F0a3vgaTVcSXxjXvH2Td/edit?usp=sharing&ouid=113401145893186461043&rtpof=true&sd=true) to calculate the spacing and placement coordinates required. 
 
 ## Uniform Circular Array (UCA)
 
 If you wish to determine radio sources from 360 degrees around the array, then the antennas should be arranged in a uniform circular array (UCA). The interelement spacing (the distance between the tip of each neighbouring antenna element in the array) needs to be set specifically for a range of interested frequencies.
 
-You must design your array such that the interelement spacing I_e is less than half a wavelength λ of your highest frequency of interest
+You must design your array such that the interelement spacing $$ I_e $$ $\sqrt{3x-1}+(1+x)^2$ is less than half a wavelength λ of your highest frequency of interest
 I_e=sλ
 
 where s is the wavelength spacing multiplier that must be <= 0.5 and λ is the wavelength in meters.
