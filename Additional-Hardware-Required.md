@@ -17,14 +17,16 @@ Use on Linux Virtual Machines may not be possible due to the USB latency introdu
 # Power Supplies
 Your chosen computing platform and the KrakenSDR will each require a separate power supply connection. The KrakenSDR requires a 5V USB-C power connection with a current capacity of at least 1.2A.
 
-For the Pi 4 we recommend the official Pi 4 USB-C power supply for both the KrakenSDR and Pi 4. For the KrakenSDR any USB-C power pack that can supply at least 1.2A can be used. Power packs that support 'PD' are also supported.
+For the Pi 4 we recommend the official Pi 4 USB-C power supply. For the KrakenSDR any USB-C 5V power pack that can supply at least 1.2A can be used. Power packs that support 'PD' are also supported.
+
+The KrakenSDR **MUST** be connected to a power supply. No power is supplied through the data port.
 
 ## Mobile and Vehicular Power Supplies
 For use in vehicles it is possible to use a USB cigarette lighter adapter. Be sure that you obtain an adapter than has two USB ports, with at least one supporting at least 3A output. Adapters labelled USB3.0, USB-C and USB 'PD & QC' are generally good choices as they have high output capacity. 
 
 USB ports directly built into cars are generally limited to 1A - 1.5A, and may not be able to provide enough power.
 
-For mobile man-pack or other mobile uses, a high capacity lithium ion battery with a 3A output will work well for a few hours.
+For mobile man-pack or other mobile uses, a high capacity portable lithium ion battery pack with a 3A output will work well for a few hours.
 
 # Antennas and RF Coax Cables
 The KrakenSDR requires an antenna array to work as a direction finder.  The requirements are
