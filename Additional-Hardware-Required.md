@@ -15,9 +15,9 @@ We have also tested the code and confirmed the KrakenSDR and code to run well on
 Use on Linux Virtual Machines may not be possible due to the USB latency introduced. Further testing is required.
 
 # Power Supplies
-Your chosen computing platform and the KrakenSDR will each require a separate power supply connection. The KrakenSDR requires a 5V USB-C power connection with a current capacity of at least 1.2A.
+Your chosen computing platform and the KrakenSDR will each require a separate power supply connection. The KrakenSDR requires a 5V USB-C power connection with a current capacity of at least 2.4A.
 
-For the Pi 4 we recommend the official Pi 4 USB-C power supply. For the KrakenSDR any USB-C 5V power pack that can supply at least 1.2A can be used. Power packs that support 'PD' are also supported.
+For the Pi 4 we recommend the official Pi 4 USB-C power supply. For the KrakenSDR any USB-C 5V power pack that can supply at least 2.4A can be used. Power packs that support 'PD' are also supported.
 
 The KrakenSDR **MUST** be connected to a power supply. No power is supplied through the data port.
 
