@@ -104,4 +104,6 @@ These buttons are used to control the main features.
 **Upload to RDF Mapper Server:** Only turn on if you are uploading data to an RDF Mapper Server.
 
 # Running on a PC
-The app can also be used on a PC through the use of the free [Bluestacks Android Emulator](https://www.bluestacks.com/bluestacks-5.html?utm_source=Google&utm_medium=CPC&utm_campaign=aw-ded-tier1-eng-bluestacks5-brand&gclid=Cj0KCQjwhLKUBhDiARIsAMaTLnGQBPZSWuf6rMnWjFUYutec6Fn-4Ct_6fRRW-7TADV68FHXzYYuRwUaAtsNEALw_wcB).
+The app can also be used on a PC through the use of the free [Bluestacks Android Emulator](https://www.bluestacks.com/bluestacks-5.html?utm_source=Google&utm_medium=CPC&utm_campaign=aw-ded-tier1-eng-bluestacks5-brand&gclid=Cj0KCQjwhLKUBhDiARIsAMaTLnGQBPZSWuf6rMnWjFUYutec6Fn-4Ct_6fRRW-7TADV68FHXzYYuRwUaAtsNEALw_wcB). Hold CTRL+ mouse wheel up/down to zoom in/out on the map.
+
+Not that in our tests we had to change the Graphics Engine mode to "Compatibility" under Graphics settings. Otherwise the emulator would crash while zooming in on the map.
