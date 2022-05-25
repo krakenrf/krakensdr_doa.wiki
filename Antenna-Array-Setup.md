@@ -1,8 +1,11 @@
 TODO: Add images showing antenna clockwise distribution, plus info on spacer templates + excel sheet calculator, tidy equations
 
 For standard direction finding you will need five identical omni-directional antennas. You can compromise and use fewer antennas, but for best performance we recommend using all five antennas. These are typically magnet mount whip antennas, or dipoles.
-Note, when mounting antennas, the convention is to mount them in a clockwise direction when seen from a top-down perspective. So, antenna one is the first antenna pointing towards zero degrees, antenna two is to the coordinate to the right of antenna one, and so on.
-The explanations below provide more detail to the math behind the antenna spacing. However, in practise, you only need to decide what type of array you want to use, and then use an Excel sheet calculator to calculate the spacing and placement coordinates required. 
+
+Note, when mounting antennas, the convention is to mount them in a clockwise direction when seen from a top-down perspective. So, antenna zero is the first antenna pointing towards zero degrees, antenna one is to the coordinate to the right of antenna one, and so on.
+
+The explanations below provide more detail to the math behind the antenna spacing. However, in practice, you only need to decide what type of array you want to use, and then use an Excel sheet calculator to calculate the spacing and placement coordinates required. 
+
 Please see krakenrf.com for the link to the Excel sheet.
 
 ## Uniform Circular Array (UCA)
