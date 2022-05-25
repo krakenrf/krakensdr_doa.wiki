@@ -16,16 +16,17 @@ Now you need to set up your antenna array for the frequency(s) of interest accor
 The next steps show how to run the software and get connected to the app.
 
 1. Create a WiFi hotspot on your Android device with username and password credentials krakensdr/krakensdr.
-![Screenshot_20220525-135527_One UI Home](https://user-images.githubusercontent.com/78108016/170163359-40238542-13db-4ac5-99bc-17de75235591.jpg)
+<img src="https://user-images.githubusercontent.com/78108016/170163359-40238542-13db-4ac5-99bc-17de75235591.jpg" width="300">
+
 2. Plug in your KrakenSDR Power port to a 5V 2.4A capable supply and plug the Data port into the Raspberry Pi 4.
 3. Boot up the Raspberry Pi 4 with the KrakenSDR Direction Finding SD card image installed. Keep your phone within WiFi range of the Pi 4. Once booted, if the KrakenSDR hotspot is detected by the Pi 4, then it will automatically connect to the hotspot.
 4. Using your phone settings, determine the IP address of the connected Raspberry Pi 4.
-![Screenshot_20220525-135542_Settings](https://user-images.githubusercontent.com/78108016/170163391-598f00cd-4536-4a42-a694-5eb5ed0a160f.jpg)
+<img src="https://user-images.githubusercontent.com/78108016/170163391-598f00cd-4536-4a42-a694-5eb5ed0a160f.jpg" width="300">
 
 ### Start and Control the KrakenSDR
 
-1. Open a browser and connect to IP_ADDR:8080, replacing IP_ADDR with the IP Address of the Pi 4 server.
-2. Start the KrakenSDR by pressing the ‘Start’ button.
+1. Open a browser and connect to IP_ADDR:8080, replacing IP_ADDR with the IP Address of the Pi 4 server. You should see the Web GUI load. If it doesn't load, wait another 1-2 minutes in case the Pi 4 system is still booting.
+2. Start the KrakenSDR by pressing the green ‘Start’ button.
 3. Set the desired frequency, antenna configuration, and other settings for the specific signal of interest. Make sure to apply the update by clicking on “Update Receiver Parameters”
 
 ## Use the Android App
