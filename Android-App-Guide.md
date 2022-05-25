@@ -102,3 +102,6 @@ These buttons are used to control the main features.
 **RDF Mapper Station Name:** The name of the station ID you wish to upload to the RDF Mapper server.
 
 **Upload to RDF Mapper Server:** Only turn on if you are uploading data to an RDF Mapper Server.
+
+# Running on a PC
+The app can also be used on a PC through the use of the free [Bluestacks Android Emulator](https://www.bluestacks.com/bluestacks-5.html?utm_source=Google&utm_medium=CPC&utm_campaign=aw-ded-tier1-eng-bluestacks5-brand&gclid=Cj0KCQjwhLKUBhDiARIsAMaTLnGQBPZSWuf6rMnWjFUYutec6Fn-4Ct_6fRRW-7TADV68FHXzYYuRwUaAtsNEALw_wcB).
