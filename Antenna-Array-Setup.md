@@ -1,8 +1,8 @@
+<img src="https://user-images.githubusercontent.com/78108016/170180118-7be4ca09-2436-480c-b5d4-c599492271f3.png" align="right" width="500" />
+
 For standard direction finding you will need five identical omni-directional antennas. You can compromise and use fewer antennas, but for best performance we recommend using all five antennas. These are typically magnet mount whip antennas, or dipoles. We recommend always using a Uniform Circular Array (UCA) antenna arrangement as it can determine bearings from all directions. Linear arrays are restrictive in that they do not know the difference between a signal coming from in front, or behind the array,
 
 Note, when mounting antennas, the convention is to mount them in a clockwise direction when seen from a top-down perspective. So, antenna zero is the first antenna pointing towards zero degrees, antenna one is to the coordinate to the right of antenna one, and so on.
-
-![circular_array](https://user-images.githubusercontent.com/78108016/170180118-7be4ca09-2436-480c-b5d4-c599492271f3.png)
 
 The explanations below provide more detail to the math behind the antenna spacing. However, in practice, you only need to decide what type of array you want to use, and then use an [Excel sheet calculator](https://docs.google.com/spreadsheets/d/1w_LoJka7n38-F0a3vgaTVcSXxjXvH2Td/edit?usp=sharing&ouid=113401145893186461043&rtpof=true&sd=true) to calculate the spacing and placement coordinates required. 
 
@@ -66,7 +66,7 @@ As mentioned, you will most likely want to use either magnetic whip antennas, or
 
 As mentioned above you will also want to examine closely the cable length tolerances if the cable is fixed to the antenna base.
 
-## KrakenSDR Direction Finding Antenna Set
+# KrakenSDR Direction Finding Antenna Set
 
 If you ordered our 5x KrakenSDR antenna set, you will need to assemble them. This is a simple process:
 
