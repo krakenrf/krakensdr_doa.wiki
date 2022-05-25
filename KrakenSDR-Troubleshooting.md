@@ -50,6 +50,8 @@ Try again with another tuner, by running “rtl_test -d1”, and so on until “
 If all the tuners showed similar messages, then we have confirmed that all the tuners are functional.
 
 ## Power Supply Test
+Remember that the KrakenSDR **must** be powered with a 5V/2.4A+ capable external power supply. No power is provided over the USB data port.
+
 Open four terminals, and in each terminal run rtl_test for an individual tuner “rtl_test -d0”, “rt_test -d1”, “rtl_test -d2”, “rtl_test -d3”, “rtl_test -d4”. 
 
 Confirm that all tuners can be running at the same time. If there is a tuner that runs normally by itself, but fails to start when others are running then, it is likely that your power supply is providing insufficient current.
