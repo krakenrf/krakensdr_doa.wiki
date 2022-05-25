@@ -6,6 +6,8 @@ Note, when mounting antennas, the convention is to mount them in a clockwise dir
 
 The explanations below provide more detail to the math behind the antenna spacing. However, in practice, you only need to decide what type of array you want to use, and then use an [Excel sheet calculator](https://docs.google.com/spreadsheets/d/1w_LoJka7n38-F0a3vgaTVcSXxjXvH2Td/edit?usp=sharing&ouid=113401145893186461043&rtpof=true&sd=true) to calculate the spacing and placement coordinates required. 
 
+# Antenna Arrangements
+
 ## Uniform Circular Array (UCA)
 
 If you wish to determine radio sources from 360 degrees around the array, then the antennas should be arranged in a uniform circular array (UCA). The interelement spacing (the distance between the tip of each neighbouring antenna element in the array) needs to be set specifically for a range of interested frequencies.
@@ -37,7 +39,7 @@ The interelement spacing calculation is the same formula as for UCA.
 
 I_e=sλ
 
-## Antenna and Coax Precision
+# Antenna and Coax Precision
 
 The KrakenSDR will not compensate for phase distortion in the external antenna system.
 Therefore, you must use identical antennas, and lay out your antenna array as precisely as possible. You can use one of our layout templates on krakenrf.com to help with placement. A tip is to measure the interelement spacing between elements after placement and confirm that all measurements are identical.
@@ -47,7 +49,7 @@ All the coax cables connecting the antennas to KrakenSDR must be identical lengt
 The higher your frequency of interest, the more precise you need to be with your antenna position layout and coax length tolerances.
 For example, at 800 MHz a 1 cm difference between coax cable lengths in the array could result in a phase distortion between elements of up to 14 degrees. At 400 MHz the same 1 cm difference results in 7 degrees distortion. Note that this distortion is between elements and does not translate directly to a bearing distortion which is often less. Nevertheless, be aware cable length precision is an important consideration.
 
-## Antenna Array Positioning
+# Antenna Array Positioning
 
 On a vehicle you will want to have the antennas on the roof of the car. Ideally objects that could block the antennas like roof racks will be removed too. 
 
@@ -58,10 +60,10 @@ Note that some fixed site antenna arrays like the array produced by the company 
 
 If you need to run multiple antenna arrays, you will need to either spread multiple arrays out a good amount of horizontal distance apart, or spread them out vertically in height. An idea might be to stack the smaller array on top of the larger array.
 
-## External RF Components
+# External RF Components
 Be aware any external components placed in the RF chain such as switches, LNAs and filters may be distorting the phase of the antennas which will result in poor results. You may need to perform lab tests to confirm if your components cause non-negligible phase distortion or not. Typically we find that most simple filters will cause negligible distortion and LNAs will only cause mild distortion as long as they are all identical, and all identical adapters are used.
 
-## Antenna Choice
+# Antenna Choice
 As mentioned, you will most likely want to use either magnetic whip antennas, or dipole antennas. Magnetic whip antennas are well suited to motor vehicles. If you are choosing antennas, make sure that they have a direct or capacitive ground plane connection for best performance. Many cheaper magnetic whip bases have very poor, or even no ground connection.
 
 As mentioned above you will also want to examine closely the cable length tolerances if the cable is fixed to the antenna base.
@@ -78,7 +80,7 @@ You will then want to adjust the telescopic whip for the length that is best cov
 
 Obviously if you are running the antennas on a vehicle, you do not want the antennas to be extended too long for safety. Using shorter than optimal antenna lengths will generally be acceptable in most cases.
 
-## Theory of Resolving Resolution
+# Theory of Resolving Resolution
 
 If the resolving resolution is 10 degrees, we can say that the actual bearing is somewhere within a 10-degree arc.
 Here we briefly explain the background theory behind what sort of accuracy resolution we can expect from a 5-element array system. With a 5-element circular array spaced at 0.5 λ, we might roughly expect a resolution of about 8 degrees. With a 5-element linear array we could roughly expect about 3.4 degrees. This is the best-case resolution, not considering external distortions like multipath. (This may appear inaccurate, but in practice when multiple readings are taken from many locations the inaccuracies simply average out and become negligible.)
