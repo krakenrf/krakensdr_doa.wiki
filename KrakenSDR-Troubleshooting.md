@@ -1,14 +1,28 @@
 Please note that we can only provide troubleshooting advice for our ready to use Pi 4 images. Due to the huge variation in PC and computing hardware, we are unable to provide direct support for custom installs other than through our forums.
 
+## Check Channel Power Levels
+By default the spectrum only shows the spectrum from CH-1. If you want to check that all channels are receiving signals correctly, under `VFO Configuration`, change the `Spectrum Calculation` value from `Single Ch` to `All Ch (TEST ONLY)`. Now in the spectrum window you will see all five spectrum graphs. Check that all graphs are receiving the signal.
+
+Make sure you change back to `Single Ch` mode after, as the spectrum calculation mode affects how the squelcher works.
+
+## SSH/Terminal Login
+You can log into an SSH terminal by using any Terminal software (eg. PuTTY), and connecting to IP_ADDRRESS:22. The login details are "krakenrf/krakensdr. Note that if you expose port 22 to the internet, we strongly recommend changing the default password.
+
+Alternatively, just connect a screen, and the terminal will automatically login on boot. Note that there is no GUI, the OS is terminal only.
+
 ## Enable Logging
-TODO: Info about enabling logging in KrakenSDR software
+If you have installed the software from scratch, and suspect some issue with missing packages or similar you can enable error logging to try and diagnose the problem. Edit the daq_chain_config.ini text file with `nano ~/krakensdr_doa/heimdall_daq_fw/Firmware/daq_chain_config.ini`, and change `log_level = 2`. Log files will be written to krakensdr_doa/heimdall_daq_fw/Firmware/logs.
+
+Also you can enable logging on the DOA DSP software by editing the settings.json text file `nano ~/krakensdr_doa/krakensdr_doa/settings.json` and setting `logging_level = 2`.
+
+Remember to turn logging off again by setting the logging levels to 5 after the issue is fixed, to avoid a large log file growing on the SD card.
 
 ## Tuner Test
-Here we will confirm that all the tuners in the KrakenSDR system are seen by the computing device.
+Here we will confirm that all the tuners in the KrakenSDR system are seen by the computing device. 
 
-If you are using a headless Raspberry Pi 4, or similar system connect a monitor or SSH/VNC into the system. The default login credentials are “krakenrf/krakensdr”
+Connect an HDMI monitor of SSH into the terminal as shown above.
 
-Open a terminal and run “rtl_test -d0”. You should see a message like the following.
+In a terminal window run “rtl_test -d0”. You should see a message like the following.
 
 ```
 Found 5 device(s):
