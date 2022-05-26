@@ -43,7 +43,7 @@ These settings need to be set for your particular antenna array setup and prefer
 
 **Enable F-B Averaging:** When you use a linear ULA array, this can be enabled and may improve direction finding performance.
 
-** ULA Output Direction:** With a ULA array you will not be able to determine if a target is in front of, or behind the array. However, if you have prior knowledge and know the target is for sure either in front or behind the array, then you can truncate one direction using the settings here.
+**ULA Output Direction:** With a ULA array you will not be able to determine if a target is in front of, or behind the array. However, if you have prior knowledge and know the target is for sure either in front or behind the array, then you can truncate one direction using the settings here.
 
 **Array Offset:** If the antenna array is oriented in a way that is not in-line with the vehicles axis of movement, then you can set the offset here. This is most useful for linear arrays that might be oriented along the front-back axis of a vehicle, as zero degrees for a linear array is orthogonal to the array. So in that case it would need to be rotated 90 degrees to be aligned with the vehicles axis of movement.
 
