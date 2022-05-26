@@ -53,12 +53,14 @@ These settings need to be set for your particular antenna array setup and prefer
 **Compass Offset:** If you use the compass plot, you can set a compass offset, to compensate for where your array is pointing.
 
 # Spectrum Page
+![image](https://user-images.githubusercontent.com/78108016/170456726-7e844dd7-71b5-424e-ae74-8b58f454ac1d.png)
+
 The spectrum page shows the live spectrum display and waterfall. 
 
 It also shows the center frequency, bandwidth and squelch level for all VFOs that have been set. A VFO will display as green when the squelch threshold is reached, and red when it is not.
 
 ## Click to tune
-On the spectrum screen you select a VFO by clicking on the middle of it with the mouse. Once selected the border will thicken, indicating that this is the selected VFO.
+On the spectrum screen you select a VFO by clicking on the middle of it with the mouse. Once selected the border will thicken, indicating that this is the selected VFO. (Note that you may need to click more than once to register the click, unfortunately this is a bug with the current backend used)
 
 Now you can click anywhere on the spectrum or waterfall to move that VFO to a new frequency.
 
