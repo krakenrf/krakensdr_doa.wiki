@@ -28,7 +28,7 @@ The DAQ setting can be controlled from the web interface too. However, we recomm
 ## Advanced Custom DAQ Configuration
 TODO: Add here
 
-# DoA Configuration
+## DoA Configuration
 These settings need to be set for your particular antenna array setup and preferences.
 
 **Array Configuration:** Choose what antenna array type you are using, either a linear “ULA” or circular “UCA” antenna configuration. 
@@ -47,8 +47,18 @@ These settings need to be set for your particular antenna array setup and prefer
 
 **Array Offset:** If the antenna array is oriented in a way that is not in-line with the vehicles axis of movement, then you can set the offset here. This is most useful for linear arrays that might be oriented along the front-back axis of a vehicle, as zero degrees for a linear array is orthogonal to the array. So in that case it would need to be rotated 90 degrees to be aligned with the vehicles axis of movement.
 
-# Display options
+## Display options
 **DoA Graph Type:** Changes between a linear, polar, or compass style plot for displaying DoA bearings. The linear and polar plots operate in the unit circle convention where 90 degrees is anticlockwise from 0 degrees. The compass plot operates in the compass/map convention where 90 degrees is clockwise. This may be changed in a future version, where only the compass/map convention is used, to avoid confusion.
 
 **Compass Offset:** If you use the compass plot, you can set a compass offset, to compensate for where your array is pointing.
+
+# Spectrum Page
+The spectrum page shows the live spectrum display and waterfall. 
+
+It also shows the center frequency, bandwidth and squelch level for all VFOs that have been set. A VFO will display as green when the squelch threshold is reached, and red when it is not.
+
+## Click to tune
+On the spectrum screen you select a VFO by clicking on the middle of it with the mouse. Once selected the border will thicken, indicating that this is the selected VFO.
+
+Now you can click anywhere on the spectrum or waterfall to move that VFO to a new frequency.
 
