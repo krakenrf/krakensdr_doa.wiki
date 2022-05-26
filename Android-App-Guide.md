@@ -2,30 +2,31 @@ The KrakenSDR Android app is free and can be downloaded from the Google Play sto
 
 The app is can be installed on any modern Android device with Android 11.0 or newer, an internet connection, GPS, and compass sensor. We recommend that you have a phone or tablet mount for your vehicle positioned so that you can see the map without compromising on driving safety and legality.
 
-# Why an App?
+# Why an app?
 Modern Android devices comes with all the sensors and features we need for radio direction finding. They have built in GPS and compass sensors and the ability to display maps. Not only that, but we can use the devices computing power to run algorithms to triangulate a transmitter location from hundreds of data points collected in real time, without any manual intervention. This is a lot better than older direction finding devices that have the user simply following a line of bearing, and manually take bearing readings at different locations.
 
-# General Theory of the App
-The Android app receives bearing data relative to the antenna array from the KrakenSDR software using Wi-Fi. It uses the built in GPS to determine the location, and the GPS or compass sensors in the Android device to determine our heading of movement, and from the radio bearing relative to the antenna, and the direction of movement (heading), the app calculates the estimated bearing to the transmitter. The estimated bearing is then plotted on a map from the current GPS position. You should move in the direction of this bearing to make your way towards the transmitter.
+# How the app works
+The Android app receives bearing data relative to the antenna array from the KrakenSDR software through Wi-Fi. It uses the built in GPS to determine the location, and the GPS or compass sensors in the Android device to determine our heading of movement, and from the radio bearing relative to the antenna, and the direction of movement (heading), the app calculates the estimated bearing to the transmitter. The estimated bearing is then plotted on a map from the current GPS position. You should move in the direction of this bearing to make your way towards the transmitter.
 
 The triangulation feature works by overlaying a grid over a map. When bearing data is received from the KrakenSDR server, each grid cell is activated by a certain amount, depending on 360 degrees of DOA data. Grid cells that are consistently activated more strongly will show up as hotter colors on the grid (red/orange), and cells activated less strongly will show up as cooler colors (green/blue). The grid cell with the highest activation value can be considered to be the most likely location of the transmitter and will be highlighted with a circle.
 
-If the user moves close to the edge of the grid, the grid will automatically recenter and recalculate activations from the logged data.
+If the user moves close to the edge of the grid, the grid will automatically re-center and recalculate activations from the logged data.
 
 # Navigation Feature
+
 The app is designed to make vehicular direction finding safer by allowing the user to keep their eyes on the road whilst collecting data and travelling towards the transmitter. This is achieved by having an optional turn-by-turn navigation feature, like what you'd find with Google Maps, or an in car GPS system. The user can simply follow the instructions provided by the turn-by-turn navigation voice, and will eventually end up at the transmitter.
 
 When the navigation feature is activated, it will initially navigate to a point 5km away on the averaged bearing line. This is because at the start of the direction finding process we do not have enough data to triangulate the transmitter position. Once we have collected sufficient data, and a grid cell has been activated a certain number of times, the navigation feature will switch to navigating to that grid cell. It will select the closest road to that location.
 
 While driving the navigation goto point will update every 30 seconds.
 
+<center><img src="https://user-images.githubusercontent.com/78108016/170427612-6a75bdc0-20ce-4727-a77e-9897989a6f35.png" width="300" align="center"/></center>
+
 # Explanation of Each Button and Setting
 
-## Top Right Edge Buttons
-
+## Top Right Edge Buttons 
+<img src="https://user-images.githubusercontent.com/78108016/170032817-2db99bae-3787-41f8-af12-2749614951f8.png" width="200" align="right"/>
 These buttons are used to control the active log file.
-
-<img src="https://user-images.githubusercontent.com/78108016/170032817-2db99bae-3787-41f8-af12-2749614951f8.png" width="300" />
 
 **Save:** Create a log file for recording bearing and GPS track data. If you logged data without first creating a log file, pressing save will create a log file with the temporary data saved in it.
 
@@ -36,10 +37,9 @@ These buttons are used to control the active log file.
 If a log file is active the filename will be shown in the bottom of the screen. If no log file is used it will display "WARNING: No Log File Set", and data will be recorded to temporary memory only.
 
 ## Bottom Right Edge Buttons
+<img src="https://user-images.githubusercontent.com/78108016/170030726-35ee2dba-1530-4797-a2b3-38b2b4735b15.png" width="300" align="right" />
 
 These buttons are used to control the main features.
-
-<img src="https://user-images.githubusercontent.com/78108016/170030726-35ee2dba-1530-4797-a2b3-38b2b4735b15.png" width="300" />
 
 **Frequency/CH Selector:** If you have more than one channel set in the KrakenSDR web interface, you can select a specific channel by frequency here. The default setting of "Single VFO" is designed to be used with one channel output, and if used with multiple channels will use all channels as part of the plot which could create strange results.
 
@@ -50,12 +50,38 @@ These buttons are used to control the main features.
 **Centre Location:** Centre the map to the current GPS location.
 
 ## Top Bar Buttons
-
-<img src="https://user-images.githubusercontent.com/78108016/170033520-8fad7490-b61a-42d2-a737-b3f025e3a1b9.png" width="300" />
+<img src="https://user-images.githubusercontent.com/78108016/170033520-8fad7490-b61a-42d2-a737-b3f025e3a1b9.png" width="200" align="right"/>
 
 **Magnifier:** Search for a location on the map.
 
 **Download:** Download offline maps for the currently zoomed region. If you get an error "MapBox tile limit exceeded", then this means you are trying to download a region size larger than the allowed amount. First delete the maps already downloaded by going to the hamburger menu on the right (the three dots, or a gear icon on some devices), and selecting "Delete Offline Maps". Then zoom into the map a little more and try download maps again.
+
+## Hamburger Menu
+The hamburger menu is the three dots in the top right (or on some devices it will be a gear icon).
+
+**Settings:** Brings the user to the settings page
+
+**KrakenSDR Server Settings:** Opens the KrakenSDR web GUI.
+
+**Plot Grid and Estimate:** Enables the grid triangulation feature.
+
+**Plot Log File:** Plots each individual log point on the map.
+
+**Show Markers:** Show or hide markers you have added via the long press menu
+
+**Nav Mode:** Determines where the turn-by-turn navigation will navigate to. DOA Avg will take you to a point 5km away on the averaged DOA bearing line. Grid Centroid will take you to the estimated transmitter location on the grid. Auto will start in DOA Avg mode, until the grid has been activated enough times, then it will switch to Grid Centroid mode.
+
+**Delete Offline Maps:** Delete any offline maps you've previously downloaded. Required if you want to download new maps and you're near to the max limit of offline tiles.
+
+## Long Press Menu
+
+Long pressing on the map will pull up a new menu.
+
+**Add marker:** Adds a marker that can be used to designate a known transmitter location.
+
+**Navigate here:** You can override auto navigation with this button. The navigation point is where you long pressed on the map.
+
+**Move grid center here:** If you open a log file you may wish to move the grid center as by default the grid is centered on your GPS location.
 
 ## Settings Page
 
