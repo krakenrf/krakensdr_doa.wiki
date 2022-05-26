@@ -1,7 +1,5 @@
 ## Enclosure Drawing
-TODO: higher res image
-
-![krakensdr_technical_drawing](https://user-images.githubusercontent.com/78108016/169820188-9dbc0e6a-882d-4bec-bc78-1b1f2fe64311.png)
+![image](https://user-images.githubusercontent.com/78108016/170426967-eb46003d-9138-4961-9c8f-ea6085997632.png)
 
 ## Connecting to an Established WiFi Network
 If you are using either the Kraken DF or Kraken PR pre-made images on a fixed WiFi network, instead of using hotspots, then you will need to add your WiFi network details. To do so you will need to temporarily connect your Pi 4 to a monitor and keyboard or connect your Pi 4 using Ethernet and SSH into it. 
@@ -54,3 +52,10 @@ The output format CSV ordering is as follows:
 17-377. Full 360 degrees DOA output. First element specifies DOA power output at 0 degrees, second element power at 1 degrees etc. NOTE: Uses unit circle convention, so due EAST is classed as 0 degrees, NORTH 90 degrees and so on. Needs to be rotated into compass convention.
 
 If multiple VFO channels are used, each channel will output it's own unique CSV data from 1-377 separated by a newline character "\n".
+
+## Changing Settings Programmatically
+In the `~/krakensdr_doa/krakensdr_doa` folder there is a file called `settings.json` where the current settings in the Web GUI are stored, including settings like the center frequency and gain.
+
+An external piece of software can edit this file, and the software will automatically update it's settings to those specified once the file is changed.
+
+It is up to you the programmer to ensure that the inputs are valid. Entering incorrect values may crash the software.
