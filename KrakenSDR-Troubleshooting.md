@@ -8,7 +8,7 @@ Make sure you change back to `Single Ch` mode after, as the spectrum calculation
 ## SSH/Terminal Login
 You can log into an SSH terminal by using any Terminal software (eg. PuTTY), and connecting to IP_ADDRRESS:22. The login details are "krakenrf/krakensdr. Note that if you expose port 22 to the internet, we strongly recommend changing the default password.
 
-Alternatively, just connect a screen, and the terminal will automatically login on boot. Note that there is no GUI, the OS is terminal only.
+Alternatively, just connect an HDMI screen and keyboard, and the terminal will automatically login on boot. Note that there is no GUI, the OS is terminal only.
 
 ## Enable Logging
 If you have installed the software from scratch, and suspect some issue with missing packages or similar you can enable error logging to try and diagnose the problem. Edit the daq_chain_config.ini text file with `nano ~/krakensdr_doa/heimdall_daq_fw/Firmware/daq_chain_config.ini`, and change `log_level = 2`. Log files will be written to krakensdr_doa/heimdall_daq_fw/Firmware/logs.
@@ -20,7 +20,7 @@ Remember to turn logging off again by setting the logging levels to 5 after the 
 ## Tuner Test
 Here we will confirm that all the tuners in the KrakenSDR system are seen by the computing device. 
 
-Connect an HDMI monitor of SSH into the terminal as shown above.
+Connect an HDMI monitor and keyboard, or SSH into the terminal as shown above.
 
 In a terminal window run “rtl_test -d0”. You should see a message like the following.
 
