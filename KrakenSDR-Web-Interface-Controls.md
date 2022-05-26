@@ -105,6 +105,34 @@ You can choose between `ALL` or a single VFO. The ALL mode will output data for 
 #### DSP Side Decimation
 If you are looking at very narrowband signals over a small bandwidth, you can use decimation to reduce the full 2.4 MHz bandwidth to something smaller using decimation. A decimation factor of two will reduce the bandwidth by half to 1.2 MHz and so on.
 
+#### Optimize Short Bursts
+If you are squelching on weak, very narrowband CW signal bursts that have pulse periods less than about 50ms this option will help detect them better at the expensive of some computational power.
+
+## Station Information
+This section is for settings specifically about the station and how the station outputs data.
+
+#### Station ID
+The name of this KrakenSDR station. Used to differentiate between multiple stations used in a network.
+
+#### DOA Data Format
+Sets the output data format. For example, the KrakenSDR Android App uses a different output format compared to DF Aggregator. Kraken App, Kerberos App and DF Aggregator output data to an HTML page at IP_ADDR:8081/DOA_value.html
+
+Kraken Pro Local and Remote outputs JSON data via a nodeJS websocket connection.
+
+RDF Mapper directly uploads to an RDF Mapper PHP API.
+
+#### Kraken Pro Key
+If you are using our (still unfinished) Kraken Pro Remote system, enter your unique Key here.
+
+#### RDF Mapper Server URL
+If you are uploading to RDF Mapper enter the RDF mapper server address here. Don't forget to include the /save.php part at the end.
+
+#### Location Source
+If you have a gpsd compatible USB GPS device connected to your Pi 4, you can output this data in whatever DOA Data format you have chosen (if that format supports local GPS). A seperate GPS unit is not required if you're using the Kraken App, as Kraken App can make use of the smartphone GPS instead.
+
+#### Latitude/Longitude/Heading
+If you have selected your location source as 'Static', you can enter the latitude, longitude and antenna array heading for your stationary KrakenSDR station.
+
 # Spectrum Page
 ![image](https://user-images.githubusercontent.com/78108016/170456726-7e844dd7-71b5-424e-ae74-8b58f454ac1d.png)
 
