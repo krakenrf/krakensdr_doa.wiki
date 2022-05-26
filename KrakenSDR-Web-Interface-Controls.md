@@ -12,7 +12,7 @@
 
 **Receiver Gain:** The universal gain setting for all 5 tuners. Check the SNR in the spectrum plot screen, and adjust the gain to achieve high SNR, and to avoid the spectrum overloading.
 
-**Any changes to the center frequency or receiver gain are only applied when the “Update Receiver Parameters” button is pressed.**
+> **NOTE: Any changes to the center frequency or receiver gain are only applied when the “Update Receiver Parameters” button is pressed.**
 
 ## Basic DAQ Settings
 The DAQ setting can be controlled from the web interface too. However, we recommend that only advanced users change DAQ settings, even the basic DAQ settings.
