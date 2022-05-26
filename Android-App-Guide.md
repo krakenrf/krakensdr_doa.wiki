@@ -3,7 +3,7 @@ The KrakenSDR Android app is free and can be downloaded from the Google Play sto
 The app is can be installed on any modern Android device with Android 11.0 or newer, an internet connection, GPS, and compass sensor. We recommend that you have a phone or tablet mount for your vehicle positioned so that you can see the map without compromising on driving safety and legality.
 
 # Why an app?
-Modern Android devices comes with all the sensors and features we need for radio direction finding. They have built in GPS and compass sensors and the ability to display maps. Not only that, but we can use the devices computing power to run algorithms to triangulate a transmitter location from hundreds of data points collected in real time, without any manual intervention. This is a lot better than older direction finding devices that have the user simply following a line of bearing, and manually take bearing readings at different locations.
+Modern Android devices comes with all the sensors and features we need for radio direction finding with a KrakenSDR radio. Android devices have built in GPS and compass sensors and the ability to display maps. Not only that, but we can use the Android device's computing power to run algorithms that can triangulate a transmitter location from hundreds of data points collected in real time, without any manual intervention. This is a lot better than older direction finding devices that have the user simply following a line of bearing, and manually take bearing readings at different locations.
 
 # How the app works
 The Android app receives bearing data relative to the antenna array from the KrakenSDR software through Wi-Fi. It uses the built in GPS to determine the location, and the GPS or compass sensors in the Android device to determine our heading of movement, and from the radio bearing relative to the antenna, and the direction of movement (heading), the app calculates the estimated bearing to the transmitter. The estimated bearing is then plotted on a map from the current GPS position. You should move in the direction of this bearing to make your way towards the transmitter.
@@ -14,7 +14,7 @@ If the user moves close to the edge of the grid, the grid will automatically re-
 
 # Navigation Feature
 
-The app is designed to make vehicular direction finding safer by allowing the user to keep their eyes on the road whilst collecting data and travelling towards the transmitter. This is achieved by having an optional turn-by-turn navigation feature, like what you'd find with Google Maps, or an in car GPS system. The user can simply follow the instructions provided by the turn-by-turn navigation voice, and will eventually end up at the transmitter.
+The app is designed to make vehicular direction finding safer by allowing the user to keep their eyes on the road while collecting data and travelling towards the transmitter. This is achieved by having an optional turn-by-turn navigation feature, like what you'd find with Google Maps, or an in car GPS system. The user can simply follow the instructions provided by the turn-by-turn navigation voice, and will eventually end up at the transmitter.
 
 When the navigation feature is activated, it will initially navigate to a point 5km away on the averaged bearing line. This is because at the start of the direction finding process we do not have enough data to triangulate the transmitter position. Once we have collected sufficient data, and a grid cell has been activated a certain number of times, the navigation feature will switch to navigating to that grid cell. It will select the closest road to that location.
 
@@ -30,7 +30,7 @@ These buttons are used to control the active log file.
 
 **Save:** Create a log file for recording bearing and GPS track data. If you logged data without first creating a log file, pressing save will create a log file with the temporary data saved in it.
 
-**Load:** Load up a previously saved log file.
+**Load:** Load up a previously saved log file. For larger log files or slow devices, the red bar at the bottom of the app will indicate the loading progress.
 
 **Close:** Close any open log file or reset temporary data.
 
@@ -69,9 +69,11 @@ The hamburger menu is the three dots in the top right (or on some devices it wil
 
 **Show Markers:** Show or hide markers you have added via the long press menu
 
-**Nav Mode:** Determines where the turn-by-turn navigation will navigate to. DOA Avg will take you to a point 5km away on the averaged DOA bearing line. Grid Centroid will take you to the estimated transmitter location on the grid. Auto will start in DOA Avg mode, until the grid has been activated enough times, then it will switch to Grid Centroid mode.
+**Nav Mode:** Determines where the turn-by-turn navigation will navigate to. DOA Avg will take you to a point 5km away on the averaged DOA bearing line. Grid Centroid will take you to the estimated transmitter location on the grid. Auto will start in DOA Avg mode, until the grid has been activated enough times, then it will switch to Grid Centroid mode. 
 
-**Delete Offline Maps:** Delete any offline maps you've previously downloaded. Required if you want to download new maps and you're near to the max limit of offline tiles.
+In auto mode the red bar at the bottom will indicate how close you are to the switch over threshold.
+
+**Delete Offline Maps:** Delete any offline maps you've previously downloaded. Required if you want to download new offline maps and you're near to the max limit of offline tiles.
 
 ## Long Press Menu
 
