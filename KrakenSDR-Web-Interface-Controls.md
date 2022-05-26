@@ -133,6 +133,43 @@ If you have a gpsd compatible USB GPS device connected to your Pi 4, you can out
 #### Latitude/Longitude/Heading
 If you have selected your location source as 'Static', you can enter the latitude, longitude and antenna array heading for your stationary KrakenSDR station.
 
+## Local Data Recording
+If you have no network connection, or no connection to a local Android device you can record DOA data directly to the SD card for later analysis. May be useful for example on a drone.
+
+Logs are written to the `~/krakensdr_doa/krakensdr_doa` folder.
+
+#### Filename
+Choose a unique filename for your CSV log file.
+
+#### Data Format
+The logging data format to be used. Currently only Kraken App is supported. This means you can open locally logged CSV files in the KrakenSDR Android App for mapping and triangulation analysis.
+
+#### Write Interval
+How often should data be written to the log file. The default of 1s is fine for a few hours of logging on a few channels. If you are logging for longer periods of time, and/or with many VFOs you may wish to increase this time to avoid the log file growing too large.
+
+With one VFO and a one second write interval, a log file will grow at a rate of about 100kB per minute.
+
+#### Enable Local Data Recording
+Turn on or off local logging.
+
+#### File Size (MB)
+Monitor this to ensure that the file size does not become huge.
+
+#### Download File
+Downloads the log file from the Web GUI. Note there is a bug with this button as it does not work in the server browser in the KrakenSDR Android App. Please open a standard Chrome browser on your Android device to download the file.
+
+## VFO Settings
+For each VFO channel active there will be one VFO control box. Each box controls the individual VFO settings for Frequency, Bandwidth and Squelch.
+
+#### Frequency
+The frequency of the VFO channel. Must be within the 2.4 MHz bandwidth. See the Status box for the `VFO Range [MHz]` information which will show you the max and min possible frequencies.
+
+#### Bandwidth
+Set this to the expected bandwidth of the signal you are monitoring with this VFO channel. Bandwidth is specified in Hz.
+
+#### Squelch
+Set this to a value above the noise floor to activate the squelch feature. Squelching will ensure that DOA values are only output when there is an active signal. This will stop random DOA values from bring output when there is only noise and no signal, and will save on computation when no signal is active.
+
 # Spectrum Page
 ![image](https://user-images.githubusercontent.com/78108016/170456726-7e844dd7-71b5-424e-ae74-8b58f454ac1d.png)
 
