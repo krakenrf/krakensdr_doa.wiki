@@ -33,7 +33,7 @@ If you plan on also exposing post 22 so that you can SSH into the device remotel
 When set to the 'Kraken App' DOA Data Format the latest bearing data will be output to an HTML page at "http://PI4_IP_ADDR:8081/DOA_value.html" in the CSV format every update period.
 
 The output format CSV ordering is as follows:
-
+```
 1. UNIX Epoch Time : (13 Digit LONG),
 2. Max DOA Angle in Degrees in Compass Convention : (3 Digit 000 - 359, 90deg East),
 3. Confidence Value : (0-99 integer, higher indicates a better quality reading),
@@ -46,11 +46,9 @@ The output format CSV ordering is as follows:
 10. Longitude,
 11. Heading,
 12. Heading Sensor Used ("GPS"/"Compass"),
-
 13-16. Reserved for possible future use,
-
 17-377. Full 360 degrees DOA output. First element specifies DOA power output at 0 degrees, second element power at 1 degrees etc. NOTE: Uses unit circle convention, so due EAST is classed as 0 degrees, NORTH 90 degrees and so on. Needs to be rotated into compass convention.
-
+```
 If multiple VFO channels are used, each channel will output it's own unique CSV data from 1-377 separated by a newline character "\n".
 
 ## Changing Settings Programmatically
