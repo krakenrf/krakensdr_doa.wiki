@@ -16,67 +16,6 @@ The universal gain setting for all five tuners. Check the SNR in the spectrum pl
 
 > **NOTE: Any changes to the center frequency or receiver gain are only applied when the “Update Receiver Parameters” button is pressed.**
 
-## RF Receiver Configuration: Basic DAQ Settings
-The DAQ setting can be controlled from the web interface too. However, we recommend that only advanced users change DAQ settings, even the basic DAQ settings.
-
-**Changes to the basic or advanced DAQ settings can be applied by pressing the “Reconfigure & Restart DAQ Chain” button.** This restart process may take a couple of minutes to complete.
-
-**Preconfigured DAQ Files**
-
-Choose a DAQ file configuration from a pre-set choice. Used mostly for switching between Kraken and legacy Kerberos settings.
-
-**Data Block Length**
-
-Integrated time of each processed block. Larger blocks provide more processing gain (higher SNR for weak signals), at the expense of slower update rates. The default of 436.9ms is optimal as it results in a power of 2 CPI size.
-
-**Recalibration Interval**
-
-How many minutes the system waits before checking up on coherence calibration and performing recalibration if calibration was lost for any reason. Under normal circumstances calibration should never be lost, but it’s a good idea to periodically check up on it anyway.
-
-## RF Receiver Configuration: Advanced Custom DAQ Configuration
-These are advanced settings relating to the DAQ code. Unless you have a good reason to, these should not be adjusted under normal circumstances.
-
-**RX Channel**
-
-Set the number of RX channels to use for direction finding. Useful if you have a custom built system, or just want to experiment with less antennas in an array.
-
-If you are using a four channel KerberosSDR we recommend using the kerberos_default preconfiguration file instead of changing this directly.
-
-**Bias Tee Control**
-
-Enable or disable the 4.5V bias tee output on each channel. Only required if you need to power some sort of external device like an LNA. Enter as a comma delimited string. e.g. 1,0,0,0,0 would activate the bias tee on CH-0 only. 1,1,1,1,1 would activate the bias tee on all channels.
-
-**DAQ Buffer Size**
-
-The DAQ buffer size determines how big of a buffer the rtl_daq software collects before passing it on to the next stage. Under almost all conditions the default of 262144 works best. Setting it too large or too small could result in the rtl_daq thread being over or under worked.
-
-**Sample Rate**
-
-Set the hardware sample rate that the RTL-SDRs will be operating at. 2.4 MSPS is the widest supported.
-
-**Enable Noise Source Control**
-
-Allow the system to control the noise source for coherence calibration. Could be turned off if you are not using any coherence for any purpose.
-
-**CPI Size**
-
-Coherent Processing Interval. The rebuffer module will collect chunks of the DAQ buffer, and resize the output into the CPI Size. Larger CPI sizes result in longer acquisition times (larger data block length), but more processing gain.
-
-**Decimation Ratio**
-
-Control the DAQ side decimation. It may be useful to decimate on the DAQ side if you are sending raw coherent data over a network in order to reduce the size.
-
-**FIR Tap Size**
-
-The decimator is a FIR decimator. You can set the FIR tap size here. This needs to be bigger than the decimation ratio.
-
-**FIR Window**
-
-Set the FIR window type here.
-
-**Enable Filter Reset**
-
-Reset the memory of the FIR filter on every new CPI.
 
 ## DoA Configuration
 <img src="https://user-images.githubusercontent.com/78108016/170477435-9876b424-0b5a-4c75-869d-dd52b564192d.png" width="400" align="right"/>
@@ -261,3 +200,117 @@ Please note that the Linear and Polar plots use the unit circle convention where
 
 The DOA page is designed mostly for quick checks to see if the graph looks correct, but you can also use it for manual direction finding if required. The normal use-case is to display the bearing plots on a map via the Android App. 
 
+# Additional DAQ Settings
+The software is split into two parts. The Data Acquisition code (DAQ), and the Direction of Arrival Digital Signal Processing (DOA DSP) code. The DAQ settings can be changed via the GUI, but it is recommended to leave them alone unless you really know what you are doing. Below are some explanations for the DAQ settings which can be adjusted by clicking on `Basic DAQ Configuration` and `Advanced Custom DAQ Configuration`.
+
+## RF Receiver Configuration: Basic DAQ Settings
+The DAQ setting can be controlled from the web interface too. However, we recommend that only advanced users change DAQ settings, even the basic DAQ settings.
+
+**Changes to the basic or advanced DAQ settings can be applied by pressing the “Reconfigure & Restart DAQ Chain” button.** This restart process may take a couple of minutes to complete.
+
+**Preconfigured DAQ Files**
+
+Choose a DAQ file configuration from a pre-set choice. Used mostly for switching between Kraken and legacy Kerberos settings.
+
+**Data Block Length**
+
+Integrated time of each processed block. Larger blocks provide more processing gain (higher SNR for weak signals), at the expense of slower update rates. The default of 436.9ms is optimal as it results in a power of 2 CPI size.
+
+**Recalibration Interval**
+
+How many minutes the system waits before checking up on coherence calibration and performing recalibration if calibration was lost for any reason. Under normal circumstances calibration should never be lost, but it’s a good idea to periodically check up on it anyway.
+
+## RF Receiver Configuration: Advanced Custom DAQ Configuration
+These are advanced settings relating to the DAQ code. Unless you have a good reason to, these should not be adjusted under normal circumstances.
+
+**RX Channel**
+
+Set the number of RX channels to use for direction finding. Useful if you have a custom built system, or just want to experiment with less antennas in an array.
+
+If you are using a four channel KerberosSDR we recommend using the kerberos_default preconfiguration file instead of changing this directly.
+
+**Bias Tee Control**
+
+Enable or disable the 4.5V bias tee output on each channel. Only required if you need to power some sort of external device like an LNA. Enter as a comma delimited string. e.g. 1,0,0,0,0 would activate the bias tee on CH-0 only. 1,1,1,1,1 would activate the bias tee on all channels.
+
+**DAQ Buffer Size**
+
+The DAQ buffer size determines how big of a buffer the rtl_daq software collects before passing it on to the next stage. Under almost all conditions the default of 262144 works best. Setting it too large or too small could result in the rtl_daq thread being over or under worked.
+
+**Sample Rate**
+
+Set the hardware sample rate that the RTL-SDRs will be operating at. 2.4 MSPS is the widest supported.
+
+**Enable Noise Source Control**
+
+Allow the system to control the noise source for coherence calibration. Could be turned off if you are not using any coherence for any purpose.
+
+**CPI Size**
+
+Coherent Processing Interval. The rebuffer module will collect chunks of the DAQ buffer, and resize the output into the CPI Size. Larger CPI sizes result in longer acquisition times (larger data block length), but more processing gain.
+
+**Decimation Ratio**
+
+Control the DAQ side decimation. It may be useful to decimate on the DAQ side if you are sending raw coherent data over a network in order to reduce the size.
+
+**FIR Tap Size**
+
+The decimator is a FIR decimator. You can set the FIR tap size here. This needs to be bigger than the decimation ratio.
+
+**FIR Window**
+
+Set the FIR window type here.
+
+**Enable Filter Reset**
+
+Reset the memory of the FIR filter on every new CPI.
+
+** Correlation Size**
+
+The size of the block used for the calibration frames. Keeping this small ensures faster calibration, but having it too small with mean calibration could fail.
+
+**Standard Channel Index**
+
+The index of the channel that will be considered as the reference channel that all phase measurements will be made against.
+
+**Require Track Lock Intervention (For Kerberos)**
+
+Not fully implemented. The idea is that for old Kerberos units the software should pause on a recalibration for the user to be able to disconnect the antennas.
+
+**Calibration Track Mode**
+
+`No Tracking` needs to be used for older Kerberos units, as on every recalibration you need to manually disconnect the antennas on a Kerberos unit.
+`Periodic Tracking` can be used with KrakenSDR units, or KerberosSDR units retrofitted with a switch. This will tell the software to periodically check on coherence calibration, just in case it has been lost (which is rare). A calibration check involves briefly turning on and switch to the noise source, so signal data within the few seconds it takes to check calibration will be lost.
+
+**Calibration Frame Interval**
+
+After how many frames should recalibration be checked.
+
+**Calibration Frame Burst Size**
+
+When we check calibration, how many frames should we check for.
+
+**Amplitude Tolerance**
+During calibration to what amplitude difference should we tolerate.
+
+**Phase Tolerance**
+During calibration to what phase difference should be tolerate.
+
+**Maximum Sync Fails**
+
+How many coherent calibration sync failures are required before recalibration is actually performed.
+
+**IQ Adjustment Source**
+
+This provides an option to calibrate the full system by compensating for phase differences in the antenna coax cables.
+
+`explicit-time-delay` - If you've measure time delay with a VNA you can input the differences here. Please note the differences must be measured relative to channel 0. TODO: Show how to calculate time delay from cable length + velocity factor.
+`touchtone` - You can output .s1p files for the 5 coax cables in your system, and add them to the _calibration folder. Name them as cable_ch0.s1p, cable_ch1.s1p and so on. You need to ensure that the touchstone file covers the frequency range that you will be using.
+
+**IQ Adjust Amplitude**
+
+If you have some reason to manually adjust IQ amplitudes, this can be done here.
+
+**IQ Adjust Time Delay**
+
+If you are using `explicit-time-delay` as the IQ adjustment source, enter the delta phase differences here. (Relative to the CH0 cable, so delta = CH_0 - CH_X) 
