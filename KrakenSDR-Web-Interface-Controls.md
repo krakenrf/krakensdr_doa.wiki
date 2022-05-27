@@ -59,10 +59,24 @@ Set the hardware sample rate that the RTL-SDRs will be operating at. 2.4 MSPS is
 Allow the system to control the noise source for coherence calibration. Could be turned off if you are not using any coherence for any purpose.
 
 **CPI Size**
+
 Coherent Processing Interval. The rebuffer module will collect chunks of the DAQ buffer, and resize the output into the CPI Size. Larger CPI sizes result in longer acquisition times (larger data block length), but more processing gain.
 
 **Decimation Ratio**
+
 Control the DAQ side decimation. It may be useful to decimate on the DAQ side if you are sending raw coherent data over a network in order to reduce the size.
+
+**FIR Tap Size**
+
+The decimator is a FIR decimator. You can set the FIR tap size here. This needs to be bigger than the decimation ratio.
+
+**FIR Window**
+
+Set the FIR window type here.
+
+**Enable Filter Reset**
+
+Reset the memory of the FIR filter on every new CPI.
 
 ## DoA Configuration
 <img src="https://user-images.githubusercontent.com/78108016/170477435-9876b424-0b5a-4c75-869d-dd52b564192d.png" width="400" align="right"/>
