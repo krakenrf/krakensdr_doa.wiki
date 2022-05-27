@@ -119,7 +119,7 @@ Sets the output data format. For example, the KrakenSDR Android App uses a diffe
 
 Kraken Pro Local and Remote outputs JSON data via a nodeJS websocket connection.
 
-RDF Mapper directly uploads to an RDF Mapper PHP API.
+RDF Mapper directly uploads to an RDF Mapper PHP API page.
 
 #### Kraken Pro Key
 If you are using our (still unfinished) Kraken Pro Remote system, enter your unique Key here.
@@ -183,4 +183,11 @@ It also shows the center frequency, bandwidth and squelch level for all VFOs tha
 On the spectrum screen you select a VFO by clicking on the middle of it with the mouse. Once selected the border will thicken, indicating that this is the selected VFO. (Note that you may need to click more than once to register the click, unfortunately this is a bug with the current backend used)
 
 Now you can click anywhere on the spectrum or waterfall to move that VFO to a new frequency.
+
+# DOA Estimate Page
+This page shows graphs of the DOA estimation. The graph is chosen by the `Display Options` configuration box on the configuration page.
+
+Please note that the Linear and Polar plots use the unit circle convention where 90 degrees is specified anticlockwise from 0 degrees. The compass plot uses the compass/mapping convention where 90 degrees is clockwise from 0 degrees.
+
+The DOA page is designed mostly for quick checks to see if the graph looks correct, but you can also use it for manual direction finding if required. The normal use-case is to display the bearing plots on a map via the Android App. 
 
