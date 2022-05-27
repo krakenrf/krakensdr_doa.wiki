@@ -6,10 +6,12 @@ The GUI is used to start and stop the KrakenSDR data acquisition, and to control
 # Configuration Page
 
 ## RF Receiver Configuration
-#### Centre Frequency
+**Centre Frequency**
+
 The frequency at the center of the active bandwidth. Changing this frequency and clicking update will trigger the noise source and start the coherence calibration procedure.
 
-#### Receiver Gain 
+**Receiver Gain**
+
 The universal gain setting for all five tuners. Check the SNR in the spectrum plot screen, and adjust the gain to achieve high SNR, and to avoid the spectrum overloading.
 
 > **NOTE: Any changes to the center frequency or receiver gain are only applied when the “Update Receiver Parameters” button is pressed.**
@@ -19,13 +21,16 @@ The DAQ setting can be controlled from the web interface too. However, we recomm
 
 **Changes to the basic or advanced DAQ settings can be applied by pressing the “Reconfigure & Restart DAQ Chain” button.** This restart process may take a couple of minutes to complete.
 
-#### Preconfigured DAQ Files 
+**Preconfigured DAQ Files**
+
 Choose a DAQ file configuration from a pre-set choice. Used mostly for switching between Kraken and legacy Kerberos settings.
 
-#### Data Block Length
+**Data Block Length**
+
 Integrated time of each processed block. Larger blocks provide more processing gain (higher SNR for weak signals), at the expense of slower update rates. The default of 436.9ms is optimal as it results in a power of 2 CPI size.
 
-#### Recalibration Interval
+**Recalibration Interval**
+
 How many minutes the system waits before checking up on coherence calibration and performing recalibration if calibration was lost for any reason. Under normal circumstances calibration should never be lost, but it’s a good idea to periodically check up on it anyway.
 
 ## RF Receiver Configuration: Advanced Custom DAQ Configuration
