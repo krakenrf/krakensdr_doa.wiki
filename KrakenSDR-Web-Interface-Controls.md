@@ -1,12 +1,7 @@
-# Interface Pages
-#### Configuration 
-The configuration page contains all the settings to change centre frequency, gain, and to adjust DoA parameters such as array size and algorithm type.
+# Overview
+The KrakenSDR GUI can be accessed through any network connected device via a web browser at http://IP_ADDR:8080
 
-#### Spectrum
-The spectrum page displays an RF spectrum and waterfall graph of the currently tuned frequency.
-
-#### DOA Estimation 
-The DOA Estimation page shows a graph of the currently estimated direction of arrival data.
+The GUI is used to start and stop the KrakenSDR data acquisition, and to control various parameters relating to direction finding, including the frequency, gain, and VFO channel settings.
 
 # Configuration Page
 
