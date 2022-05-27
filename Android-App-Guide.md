@@ -42,7 +42,7 @@ While driving the navigation goto point will update every 30 seconds.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/78108016/170427612-6a75bdc0-20ce-4727-a77e-9897989a6f35.png" width="300" align="center"/></p>
 
-# Explanation of Each Button and Setting
+# Explanation of each button and setting
 
 ## Top Right Edge Buttons 
 <img src="https://user-images.githubusercontent.com/78108016/170032817-2db99bae-3787-41f8-af12-2749614951f8.png" width="200" align="right"/>
