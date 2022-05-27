@@ -40,34 +40,43 @@ TODO: Add here
 <img src="https://user-images.githubusercontent.com/78108016/170477435-9876b424-0b5a-4c75-869d-dd52b564192d.png" width="500" align="right"/>
 These settings need to be set for your particular antenna array setup and preferences.
 
-#### Array Configuration 
+**Array Configuration**
+
 Choose what antenna array type you are using, either a linear “ULA” or circular “UCA” antenna configuration. 
 
-#### Antenna Radius/Interelement Spacing
+**Antenna Radius/Interelement Spacing**
+
 Set the radius of the circular array, or the interelement spacing of a linear array here (in meters).
 
-#### Wavelength Multiplier
+**Wavelength Multiplier**
+
 (Non-Editable) Shows the spacing multiplier based on the frequency and array sizing. This should always be kept under 0.5, and ideally above 0.2.
 
-#### Enable DoA Estimation
+**Enable DoA Estimation**
+
 Enable computation of the direction-finding algorithms.
 
-#### DoA Algorithm
+**DoA Algorithm**
+
 Choose between various direction-finding algorithms. In almost all cases you will want to use the MUSIC algorithm.
 
-#### Enable F-B Averaging
+**Enable F-B Averaging**
+
 Forward-Backward Averaging. When you use a linear ULA array, this can be enabled and may improve multipath rejection.
 
-#### ULA Output Direction
+**ULA Output Direction**
+
 With a ULA array you will not be able to determine if a target is in front of, or behind the array. However, if you have prior knowledge and know the target is for sure either in front or behind the array, then you can truncate one direction using the settings here.
 
-#### Array Offset
+**Array Offset**
+
 If the antenna array is oriented in a way that is not in-line with the vehicles axis of movement, then you can set the offset here. This is most useful for linear arrays that might be oriented along the front-back axis of a vehicle, as zero degrees for a linear array is orthogonal to the array. So in that case it would need to be rotated 90 degrees to be aligned with the vehicles axis of movement.
 
 ## Display options
 These options affect the DOA graph display.
 
-#### DoA Graph Type
+**DoA Graph Type**
+
 Changes between a linear, polar, or compass style plot for displaying DoA bearings. The linear and polar plots operate in the unit circle convention where 90 degrees is anticlockwise from 0 degrees. The compass plot operates in the compass/map convention where 90 degrees is clockwise. This may be changed in a future version, where only the compass/map convention is used, to avoid confusion.
 
 #### Compass Offset
@@ -77,7 +86,7 @@ If you use the compass plot, you can set a compass offset, to compensate for whe
 
 Configure properties relating to VFO handling. VFO's allow you to have multiple channels performing direction finding simultaneously within the active 2.4 MHz bandwidth.
 
-#### Spectrum Calculation 
+**Spectrum Calculation**
 
 Choose between `Single Ch` an `All Ch (TEST ONLY)`. 
 
@@ -85,52 +94,62 @@ Single channel mode only displays the RF from CH-1, but you must use this mode i
 
 All Ch mode is for testing and troubleshooting purposes only. It will display the spectrum graphs for all channels, but this is with significantly reduced time resolution. So it will easily miss short intermittent signals.
 
-#### VFO Mode
+**VFO Mode**
 Choose between `Standard` and `VFO-0 Auto Max`.
 
 In standard mode the VFO's are controlled manually. e.g. you set a frequency for the VFO.
 
 In VFO-0 Auto Max mode, only VFO-0 is active, and it automatically tunes to the strongest signal in the spectrum.
 
-#### Active VFOs
+**Active VFOs**
+
 You can have up to 16 simultaneous VFO's. If necessary this can be increased beyond 16 - contact us if you have a need for more.
 
 Note about computation power: On a Pi 4 adding more than 3-4 VFO's that are on always active signals may slow down the processing enough so that channels with intermittent signals get missed. If you are not watching for short intermittent signals then this slow down will not matter significantly.
 
 If all channels are intermittent and properly squelched, then processing power should be sufficient as when channels are squelched they use no processing power.
 
-#### Output VFO
+**Output VFO**
+
 You can choose between `ALL` or a single VFO. The ALL mode will output data for ALL active VFOs to the DOA Data Format. At the moment ALL only works with Kraken App, and the future Kraken Pro App. If you are using other DOA Data output formats, then you can choose a single VFO channel to output.
 
-#### DSP Side Decimation
+**DSP Side Decimation**
+
 If you are looking at very narrowband signals over a small bandwidth, you can use decimation to reduce the full 2.4 MHz bandwidth to something smaller using decimation. A decimation factor of two will reduce the bandwidth by half to 1.2 MHz and so on.
 
-#### Optimize Short Bursts
+**Optimize Short Bursts**
+
 If you are squelching on weak, very narrowband CW signal bursts that have pulse periods less than about 50ms this option will help detect them better at the expensive of some computational power.
 
 ## Station Information
 This section is for settings specifically about the station and how the station outputs data.
 
-#### Station ID
+**Station ID**
+
 The name of this KrakenSDR station. Used to differentiate between multiple stations used in a network.
 
-#### DOA Data Format
+**DOA Data Format**
+
 Sets the output data format. For example, the KrakenSDR Android App uses a different output format compared to DF Aggregator. Kraken App, Kerberos App and DF Aggregator output data to an HTML page at IP_ADDR:8081/DOA_value.html
 
 Kraken Pro Local and Remote outputs JSON data via a nodeJS websocket connection.
 
 RDF Mapper directly uploads to an RDF Mapper PHP API page.
 
-#### Kraken Pro Key
+**Kraken Pro Key**
+
 If you are using our (still unfinished) Kraken Pro Remote system, enter your unique Key here.
 
-#### RDF Mapper Server URL
+**RDF Mapper Server URL**
+
 If you are uploading to RDF Mapper enter the RDF mapper server address here. Don't forget to include the /save.php part at the end.
 
-#### Location Source
+**Location Source**
+
 If you have a gpsd compatible USB GPS device connected to your Pi 4, you can output this data in whatever DOA Data format you have chosen (if that format supports local GPS). A seperate GPS unit is not required if you're using the Kraken App, as Kraken App can make use of the smartphone GPS instead.
 
-#### Latitude/Longitude/Heading
+**Latitude/Longitude/Heading**
+
 If you have selected your location source as 'Static', you can enter the latitude, longitude and antenna array heading for your stationary KrakenSDR station.
 
 ## Local Data Recording
@@ -138,36 +157,45 @@ If you have no network connection, or no connection to a local Android device yo
 
 Logs are written to the `~/krakensdr_doa/krakensdr_doa` folder.
 
-#### Filename
+**Filename**
+
 Choose a unique filename for your CSV log file.
 
-#### Data Format
+**Data Format**
+
 The logging data format to be used. Currently only Kraken App is supported. This means you can open locally logged CSV files in the KrakenSDR Android App for mapping and triangulation analysis.
 
-#### Write Interval
+**Write Interval**
+
 How often should data be written to the log file. The default of 1s is fine for a few hours of logging on a few channels. If you are logging for longer periods of time, and/or with many VFOs you may wish to increase this time to avoid the log file growing too large.
 
 With one VFO and a one second write interval, a log file will grow at a rate of about 100kB per minute.
 
-#### Enable Local Data Recording
+**Enable Local Data Recording**
+
 Turn on or off local logging.
 
-#### File Size (MB)
+**File Size (MB)**
+
 Monitor this to ensure that the file size does not become huge.
 
-#### Download File
+**Download File**
+
 Downloads the log file from the Web GUI. Note there is a bug with this button as it does not work in the server browser in the KrakenSDR Android App. Please open a standard Chrome browser on your Android device to download the file.
 
 ## VFO Settings
 For each VFO channel active there will be one VFO control box. Each box controls the individual VFO settings for Frequency, Bandwidth and Squelch.
 
-#### Frequency
+**Frequency**
+
 The frequency of the VFO channel. Must be within the 2.4 MHz bandwidth. See the Status box for the `VFO Range [MHz]` information which will show you the max and min possible frequencies.
 
-#### Bandwidth
+**Bandwidth**
+
 Set this to the expected bandwidth of the signal you are monitoring with this VFO channel. Bandwidth is specified in Hz.
 
-#### Squelch
+**Squelch**
+
 Set this to a value above the noise floor to activate the squelch feature. Squelching will ensure that DOA values are only output when there is an active signal. This will stop random DOA values from bring output when there is only noise and no signal, and will save on computation when no signal is active. 
 
 The maximum squelch value is 0dB.
