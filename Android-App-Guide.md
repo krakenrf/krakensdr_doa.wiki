@@ -42,6 +42,7 @@ While driving the navigation goto point will update every 30 seconds.
 
 ## Top Right Edge Buttons 
 <img src="https://user-images.githubusercontent.com/78108016/170032817-2db99bae-3787-41f8-af12-2749614951f8.png" width="200" align="right"/>
+
 These buttons are used to control the active log file.
 
 **Save:** Create a log file for recording bearing and GPS track data. If you logged data without first creating a log file, pressing save will create a log file with the temporary data saved in it.
