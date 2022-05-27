@@ -12,6 +12,21 @@ The triangulation feature works by overlaying a grid over a map. When bearing da
 
 If the user moves close to the edge of the grid, the grid will automatically re-center and recalculate activations from the logged data.
 
+# Post-data collection analysis
+The App can open a log file that was saved during a live drive, or a log file that was created by the KrakenSDR server itself during an offline logging session. To open a log file simply put the log file into a folder on your Android device's SD card, and use the folder icon to open it. The folder icon is found on the main screen in the top right. 
+
+Using the `Plot Grid and Estimate`, and `Plot Log File` you can plot data from the log file. You may need to move the grid center to another location by long pressing on the map and selecting `MOVE GRID CENTER HERE`.
+
+You may also wish to reduce the bearing line plot distances, to avoid a mess of bearing lines. This can be done in the settings with the `Trace Length` option. Note that opening the settings will close any open log file.
+
+To see information about a particular log point, you can tap on that point. It will show you the RDF bearing, vehicle bearing, power level, confidence value and frequency. It will also plot a yellow DOA lobe.
+
+Each logged point will be colored according to the logged RF power at that location. So you should be able to not only determine the transmitter location by DOA bearings, but also by power. Like the grid heatmap, green and blue dots indicate lower power, and yellow, orange and red indicate high power.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/78108016/170623531-53536731-3617-4ff5-8f71-371bdbf530b6.jpg" width="300" align="center"/>
+</p>
+
 # Navigation Feature
 
 The app is designed to make vehicular direction finding safer by allowing the user to keep their eyes on the road while collecting data and travelling towards the transmitter. This is achieved by having an optional turn-by-turn navigation feature, like what you'd find with Google Maps, or an in car GPS system. The user can simply follow the instructions provided by the turn-by-turn navigation voice, and will eventually end up at the transmitter.
@@ -20,7 +35,8 @@ When the navigation feature is activated, it will initially navigate to a point 
 
 While driving the navigation goto point will update every 30 seconds.
 
-<center><img src="https://user-images.githubusercontent.com/78108016/170427612-6a75bdc0-20ce-4727-a77e-9897989a6f35.png" width="300" align="center"/></center>
+<p align="center">
+<img src="https://user-images.githubusercontent.com/78108016/170427612-6a75bdc0-20ce-4727-a77e-9897989a6f35.png" width="300" align="center"/></p>
 
 # Explanation of Each Button and Setting
 
@@ -57,6 +73,8 @@ These buttons are used to control the main features.
 **Download:** Download offline maps for the currently zoomed region. If you get an error "MapBox tile limit exceeded", then this means you are trying to download a region size larger than the allowed amount. First delete the maps already downloaded by going to the hamburger menu on the right (the three dots, or a gear icon on some devices), and selecting "Delete Offline Maps". Then zoom into the map a little more and try download maps again.
 
 ## Hamburger Menu
+<img src="https://user-images.githubusercontent.com/78108016/170624072-282b4bb6-4b0c-49ed-a317-af58c5add16b.png" width="400" align="right"/>
+
 The hamburger menu is the three dots in the top right (or on some devices it will be a gear icon).
 
 **Settings:** Brings the user to the settings page
@@ -65,17 +83,18 @@ The hamburger menu is the three dots in the top right (or on some devices it wil
 
 **Plot Grid and Estimate:** Enables the grid triangulation feature.
 
-**Plot Log File:** Plots each individual log point on the map.
+**Plot Log File:** Plots each individual log point on the map. Useful for data analysis after a drive. Generally you will not want to plot each data point on the map while driving as it will look very cluttered.
 
 **Show Markers:** Show or hide markers you have added via the long press menu
 
 **Nav Mode:** Determines where the turn-by-turn navigation will navigate to. DOA Avg will take you to a point 5km away on the averaged DOA bearing line. Grid Centroid will take you to the estimated transmitter location on the grid. Auto will start in DOA Avg mode, until the grid has been activated enough times, then it will switch to Grid Centroid mode. 
 
-In auto mode the red bar at the bottom will indicate how close you are to the switch over threshold.
+In auto mode the red bar at the bottom will indicate how close you are to the Nav Mode switch over threshold.
 
 **Delete Offline Maps:** Delete any offline maps you've previously downloaded. Required if you want to download new offline maps and you're near to the max limit of offline tiles.
 
 ## Long Press Menu
+<img src="https://user-images.githubusercontent.com/78108016/170624714-dbb97c1b-714f-45cc-83a4-64d55dbb88f2.png" width="400" align="right"/>
 
 Long pressing on the map will pull up a new menu.
 
