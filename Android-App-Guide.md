@@ -1,3 +1,5 @@
+<img src="https://user-images.githubusercontent.com/78108016/170637367-ef088a55-5b10-4f84-b427-c56b487624f3.gif" width="300" align="right"/>
+
 The KrakenSDR Android app is free and can be downloaded from the Google Play store at https://play.google.com/store/apps/details?id=com.krakensdr.krakendoa. Or just search for ‘KrakenSDR’ on the Play store.
 
 The app is can be installed on any modern Android device with Android 11.0 or newer, an internet connection, GPS, and compass sensor. We recommend that you have a phone or tablet mount for your vehicle positioned so that you can see the map without compromising on driving safety and legality.
