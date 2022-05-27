@@ -34,10 +34,38 @@ Integrated time of each processed block. Larger blocks provide more processing g
 How many minutes the system waits before checking up on coherence calibration and performing recalibration if calibration was lost for any reason. Under normal circumstances calibration should never be lost, but it’s a good idea to periodically check up on it anyway.
 
 ## RF Receiver Configuration: Advanced Custom DAQ Configuration
-TODO: Add here
+These are advanced settings relating to the DAQ code. Unless you have a good reason to, these should not be adjusted under normal circumstances.
+
+**RX Channel**
+
+Set the number of RX channels to use for direction finding. Useful if you have a custom built system, or just want to experiment with less antennas in an array.
+
+If you are using a four channel KerberosSDR we recommend using the kerberos_default preconfiguration file instead of changing this directly.
+
+**Bias Tee Control**
+
+Enable or disable the 4.5V bias tee output on each channel. Only required if you need to power some sort of external device like an LNA. Enter as a comma delimited string. e.g. 1,0,0,0,0 would activate the bias tee on CH-0 only. 1,1,1,1,1 would activate the bias tee on all channels.
+
+**DAQ Buffer Size**
+
+The DAQ buffer size determines how big of a buffer the rtl_daq software collects before passing it on to the next stage. Under almost all conditions the default of 262144 works best. Setting it too large or too small could result in the rtl_daq thread being over or under worked.
+
+**Sample Rate**
+
+Set the hardware sample rate that the RTL-SDRs will be operating at. 2.4 MSPS is the widest supported.
+
+**Enable Noise Source Control**
+
+Allow the system to control the noise source for coherence calibration. Could be turned off if you are not using any coherence for any purpose.
+
+**CPI Size**
+Coherent Processing Interval. The rebuffer module will collect chunks of the DAQ buffer, and resize the output into the CPI Size. Larger CPI sizes result in longer acquisition times (larger data block length), but more processing gain.
+
+**Decimation Ratio**
+Control the DAQ side decimation. It may be useful to decimate on the DAQ side if you are sending raw coherent data over a network in order to reduce the size.
 
 ## DoA Configuration
-<img src="https://user-images.githubusercontent.com/78108016/170477435-9876b424-0b5a-4c75-869d-dd52b564192d.png" width="500" align="right"/>
+<img src="https://user-images.githubusercontent.com/78108016/170477435-9876b424-0b5a-4c75-869d-dd52b564192d.png" width="400" align="right"/>
 These settings need to be set for your particular antenna array setup and preferences.
 
 **Array Configuration**
