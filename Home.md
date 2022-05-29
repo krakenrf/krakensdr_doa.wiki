@@ -1,3 +1,1 @@
-Welcome to the krakensdr_doa wiki!
-
-**Please note that this Wiki is still in progress and we expect it to become more fleshed out within the next few weeks.**
+PLEASE NOTE: We have moved the wiki to [https://github.com/krakenrf/krakensdr_docs/wiki/](https://github.com/krakenrf/krakensdr_docs/wiki/)
